@@ -15,14 +15,19 @@ jobs:
         with:
           node-version: 22
       - run: node tools/capture.js
+      - name: Save the capture
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add capture
+          git diff --cached --quiet || git commit -m "Capture the live GHL site"
+          git push
       - run: node tools/extract.js
       - run: node tools/blog-extract.js
       - run: node tools/images.js
       - run: node build.js
       - name: Commit the refreshed pages
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add capture src public
           git diff --cached --quiet || git commit -m "Refresh pages, posts and media from the live GHL site"
           git push
