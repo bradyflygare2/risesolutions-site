@@ -23,6 +23,20 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible,in
 .glass{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07)),rgba(16,30,60,.42);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 24px 60px rgba(4,12,30,.35)}
 .photo{background-image:linear-gradient(90deg,rgba(8,18,40,.95) 0%,rgba(8,18,40,.8) 45%,rgba(8,18,40,.5) 100%),url(/media/media-5beb515f-31d7-4a83-8270-14aadef20de4.webp);background-size:cover;background-position:center;color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Phones: shrink type before wrapping so short items stay on one line (site rule). Never below 14px. */
+@media(max-width:600px){
+body{font-size:16px!important}
+.lead,.hero .lead{font-size:17px!important}
+.ey{font-size:14.5px!important}
+.perks{padding:18px 20px!important;gap:10px!important;font-size:14.5px!important}.perks span{white-space:nowrap}
+.pcard{padding:22px 18px!important}.pcard li{font-size:14.5px!important;gap:9px}.pcard li svg{width:17px;height:17px}.pcard>p{font-size:15px!important}
+.pc{padding:20px 18px}.pc h3{font-size:17px!important}
+.cov p,.pc p,.steps p,.story .lead{font-size:15.5px!important}
+.stats span{font-size:14.5px!important}
+.res span,.trio span,.shopg span{font-size:15px!important}
+.btn{font-size:16px!important;padding:0 20px}
+.ctas .btn{white-space:nowrap}
+}
 </style>
 
 <style>
@@ -458,7 +472,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
     <p class="ey">Results at client buildings</p>
     <h2>What happens when every call gets answered.</h2>
     <div class="res">
-      <div><b>94%</b><span>of callers who stated a need were transferred to the right place. The rest leave a full message that goes straight to your team.</span></div>
+      <div><b>94%</b><span>of callers who stated a need were transferred to the right place. The rest leave a full message that is emailed or texted to your team.</span></div>
       <div><b>18.8 sec</b><span>median time from answer to transfer</span></div>
       <div><b>70%</b><span>of applicants texted the link during the call complete it. Every applicant's name and number is captured either way.</span></div>
     </div>
