@@ -2467,7 +2467,7 @@ els.forEach(function(el){if(el.closest('.rz-pricing,#plans'))return;var r=el.get
 document.querySelectorAll('.rz [data-scn]').forEach(function(b){var s=b.querySelectorAll('.scn'),i=0;if(R||s.length<2)return;setInterval(function(){s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on');},4800);});
 var g=document.querySelector('.rz .hero .glow');if(g&&!R){var t=0;addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=0;g.style.transform='translate3d(0,'+(scrollY*.25)+'px,0)';});},{passive:true});}
 })();
-(function(){try{var q=new URLSearchParams(location.search),keep=new URLSearchParams();q.forEach(function(v,k){if(/^utm_|^(fbclid|gclid|am_id)$/i.test(k))keep.set(k,v);});if(![...keep].length)return;
+(function(){try{var q=new URLSearchParams(location.search),keep=new URLSearchParams();q.forEach(function(v,k){if(/^utm_|^(fbclid|gclid|gbraid|wbraid|am_id)$/i.test(k))keep.set(k,v);});if(![...keep].length)return;
 document.querySelectorAll('.rz a[href]').forEach(function(a){var h=a.getAttribute('href');if(!h)return;var u;try{u=new URL(h,location.origin)}catch(_){return}var ext=u.origin!==location.origin;if(ext&&!a.closest('[data-book]')&&h!==window.RZ_BOOK)return;if(h[0]!=='/'&&!ext)return;keep.forEach(function(v,k){if(!u.searchParams.has(k))u.searchParams.set(k,v);});a.setAttribute('href',ext?u.toString():u.pathname+u.search+u.hash);});document.querySelectorAll('.rz iframe[src*="/widget/form/"],.rz iframe.cal-frame').forEach(function(f){var u=new URL(f.src);keep.forEach(function(v,k){u.searchParams.set(k,v)});f.src=u.toString();});}catch(e){}})();
 </script>
 <!-- CX-POPUP v1: free customer experience call popup (form aneteSXBOsIm6iFyjYeO) -->
@@ -2504,7 +2504,7 @@ var d=document.getElementById('cxp-dialog');if(!d||d.getAttribute('data-ready'))
 if(typeof d.showModal!=='function')return;
 if(d.parentNode!==document.body)document.body.appendChild(d);
 var opener=null,loaded=false,root=document.documentElement;
-function src(){var s=URL0;try{var q=new URLSearchParams(location.search),u=new URL(s);q.forEach(function(v,k){if(/^utm_|^(fbclid|gclid|am_id)$/i.test(k))u.searchParams.set(k,v);});s=u.toString();}catch(e){}return s;}
+function src(){var s=URL0;try{var q=new URLSearchParams(location.search),u=new URL(s);q.forEach(function(v,k){if(/^utm_|^(fbclid|gclid|gbraid|wbraid|am_id)$/i.test(k))u.searchParams.set(k,v);});s=u.toString();}catch(e){}return s;}
 function load(){if(loaded)return;loaded=true;var f=document.createElement('iframe');f.src=src();f.id='inline-'+FID;f.title='Free Customer Experience Report';f.setAttribute('data-layout',"{'id':'INLINE'}");f.setAttribute('data-trigger-type','alwaysShow');f.setAttribute('data-trigger-value','');f.setAttribute('data-activation-type','alwaysActivated');f.setAttribute('data-activation-value','');f.setAttribute('data-deactivation-type','neverDeactivate');f.setAttribute('data-deactivation-value','');f.setAttribute('data-form-name','Free Customer Experience Report');f.setAttribute('data-height','820');f.setAttribute('data-layout-iframe-id','inline-'+FID);f.setAttribute('data-form-id',FID);d.querySelector('.cxp-frame').appendChild(f);
 if(!document.querySelector('script[src="'+EMB+'"]')){var s=document.createElement('script');s.src=EMB;s.async=true;document.body.appendChild(s);}}
 function open(a){opener=a||document.activeElement;load();root.classList.add('cxp-lock');d.showModal();var c=d.querySelector('[data-cxp-close]');if(c)c.focus();var b=d.querySelector('.cxp-body');if(b)b.scrollTop=0;}
