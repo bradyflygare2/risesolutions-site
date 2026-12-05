@@ -4,6 +4,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+p,li,blockquote,figcaption,.pc p,.cov p{text-wrap:pretty}
 h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
 h2{font-size:clamp(34px,4.4vw,54px)}
 p{margin:0}
@@ -23,6 +24,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible,in
 .glass{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07)),rgba(16,30,60,.42);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 24px 60px rgba(4,12,30,.35)}
 .photo{background-image:linear-gradient(90deg,rgba(8,18,40,.95) 0%,rgba(8,18,40,.8) 45%,rgba(8,18,40,.5) 100%),url(/media/media-5beb515f-31d7-4a83-8270-14aadef20de4.webp);background-size:cover;background-position:center;color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){.shop{padding:24px!important}h2{font-size:30px!important}}
 /* Phones: shrink type before wrapping so short items stay on one line (site rule). Never below 14px. */
 @media(max-width:600px){
 body{font-size:16px!important}
@@ -366,7 +368,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
 .di{position:absolute;left:50%;top:10px;width:96px;height:28px;margin-left:-48px;border-radius:20px;background:#000}
 .sb{display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;height:30px;font-size:15px;font-weight:600}.si{display:flex;gap:5px;align-items:center}
 .hb{position:absolute;left:50%;bottom:8px;width:110px;height:4px;margin-left:-55px;border-radius:3px;background:currentColor;opacity:.85}
-.cl{display:flex;flex-direction:column;align-items:center;gap:4px;padding:34px 0 18px}.cl span{font-size:15px;opacity:.65}.cl b{font-size:26px;font-weight:500}
+.cl{display:flex;flex-direction:column;align-items:center;gap:4px;padding:34px 0 18px}.cl span{font-size:15px;opacity:.65}.cl b{font-size:21px;font-weight:500;white-space:nowrap}
 .bb,.mb{display:flex;flex-direction:column;gap:8px;padding:0 16px}
 .sc p{max-width:215px;border-radius:16px;padding:9px 12px;font-size:13px;line-height:1.35}
 .dk .in{align-self:flex-start;background:rgba(255,255,255,.14)}.dk .out{align-self:flex-end;background:rgba(76,132,255,.85)}
@@ -422,12 +424,12 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
     <h2>One front desk that never takes a break.</h2>
     <div class="prod">
       <div class="pcard two"><h3><a href="/riseai-reception" style="color:inherit;text-decoration:none">Rise Reception</a></h3><p>A voice receptionist on your main line</p><ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Answers every call on the first ring, 24/7</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Keeps your phone number and system, no hardware</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Captures every inquiry and texts your team right away</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Books appointments, tours, showings and consultations</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Routes to the right person or department</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Texts application links to employee interest callers</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Captures staff call-outs instead of a supervisor's cell</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Answers questions on hours, directions and billing</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50+ languages, every call recorded and transcribed</span></li></ul></div>
-      <div class="pcard"><h3><a href="/rise-messaging" style="color:inherit;text-decoration:none">Rise Messaging</a></h3><p>Texts, DMs and website chat</p><ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replies to texts, website chat, Facebook and Instagram</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Books appointments and sends follow-ups</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sends warm leads to your team with the chat attached</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Logs every inquiry so nothing lives in one inbox</span></li></ul></div>
+      <div class="pcard"><h3><a href="/rise-messaging" style="color:inherit;text-decoration:none">Rise Messaging</a></h3><p>Texts, DMs and website chat</p><ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replies to texts, website chat, Facebook and Instagram</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Books appointments and sends <span class="nw">follow-ups</span></span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sends warm leads to your team with the chat attached</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3ECFB"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#1E4FA3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Logs every inquiry so nothing lives in one inbox</span></li></ul></div>
     </div>
     <div class="cov">
       <div><h3>Full time</h3><p>Rise answers every call, so your receptionist works on what needs a person.</p></div>
       <div><h3>Backup</h3><p>Picks up after 3 rings, covering lunch, breaks and a busy desk.</p></div>
-      <div><h3>After hours</h3><p>Nights, weekends and holidays, the 128 hours nobody is assigned.</p></div>
+      <div><h3>After hours</h3><p>Nights, weekends and holidays, the <span class="nw">128 hours</span> nobody is assigned.</p></div>
     </div>
   </div>
 </section>
@@ -455,13 +457,17 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
 
 <style>
 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin:44px 0 28px}
-.cred{font-size:17px;color:var(--mut);margin-bottom:36px}
+.cred{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;margin:0 0 36px;padding:20px 26px;border-radius:18px;background:var(--tint)}
+.cred p{font-weight:600;color:var(--ink);margin-right:auto}
+.cred div{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.cred b{font-size:24px;font-weight:700;color:var(--blue);letter-spacing:-.02em}.cred span{color:var(--mut);font-size:15px}
+.cred a{font-size:15px;white-space:nowrap}
+@media(max-width:700px){.cred{flex-direction:column;align-items:flex-start;gap:8px}.cred p{margin:0 0 4px}}
 .qbig{margin:0 0 22px;background:var(--navy);color:#fff;border-radius:24px;padding:clamp(28px,4vw,44px)}
 .qbig blockquote{margin:0 0 20px;font-size:clamp(17px,1.6vw,20px);line-height:1.6;font-weight:400}
 .qbig figcaption b{color:#fff}.qbig figcaption span{color:#C2CDE2}
 .res div{padding:24px 24px 0}.res div:first-child{padding-left:0}.res div+div{border-left:1px solid var(--line)}
 .res span{color:var(--mut)}
-.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .qs figure{margin:0;background:var(--tint);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px}
 .qs blockquote{margin:0;font-size:18px;line-height:1.5;font-weight:500;letter-spacing:-.01em;flex:1}
 .qs figcaption,.qbig figcaption{font-size:14px;color:var(--mut)}figcaption b{display:block;color:var(--ink);font-size:16px;white-space:nowrap}figcaption span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:420px){figcaption span{font-size:12.5px}}
@@ -476,9 +482,10 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
       <div><b>18.8 sec</b><span>median time from answer to transfer</span></div>
       <div><b>70%</b><span>of applicants texted the link during the call complete it. Every applicant's name and number is captured either way.</span></div>
     </div>
-    <p class="cred">Rise AI is led by senior living operators: <span class="nw">25 years</span> in senior living, <span class="nw">20 as an administrator</span> and <span class="nw">7 as COO.</span> <a href="/about-us">About Rise AI</a></p>
-    <figure class="qbig"><blockquote>&ldquo;LeadingAge's distributed customer service team is structured around dedicated centers of excellence, which is fantastic for handling specific queries but left us without an initial point of contact for general questions and call routing. We implemented Rise AI's Virtual Receptionist to solve this problem, replacing our 'phone tree' with a dedicated virtual expert working from a triage response matrix we designed in collaboration with Rise AI. The Receptionist saves significant staff time by intelligently routing calls, taking messages, and sending automated callers and obvious spam calls to voicemail. Our executive in charge of customer service receives daily routing summaries, affording us oversight of the Virtual Receptionist. Rise AI are great to work with and we're very happy with the solution.&rdquo;</blockquote><figcaption><b>Simon Knight</b><span>VP, IT &amp; Operations Solutions, LeadingAge</span></figcaption></figure>
+    <div class="cred"><p>Led by senior living operators</p><div><b>25 years</b><span>in senior living</span></div><div><b>20 years</b><span>as an administrator</span></div><div><b>7 years</b><span>as COO</span></div><a href="/about-us">About Rise AI</a></div>
+    
     <div class="qs">
+      <figure><blockquote>&ldquo;The Receptionist saves significant staff time by intelligently routing calls, taking messages, and sending automated callers and obvious spam calls to voicemail. &hellip; Rise AI are great to work with and we're very happy with the solution.&rdquo;</blockquote><figcaption><b>Simon Knight</b><span>VP, IT &amp; Operations Solutions, LeadingAge</span></figcaption></figure>
       <figure><blockquote>&ldquo;Rise AI Reception has been incredible for our building. We're capturing admission contact details and turning those leads into improved census. Rise AI team is experienced and has been great to work with.&rdquo;</blockquote><figcaption><b>Jeremy Frehner</b><span>Administrator, Seasons Healthcare</span></figcaption></figure>
       <figure><blockquote>&ldquo;Using Rise AI Reception has been a game changer. This is an amazing use of AI technology for SNF and senior living buildings.&rdquo;</blockquote><figcaption><b>Keith Levine</b><span>Administrator, Arcadia Care Center</span></figcaption></figure>
       <figure><blockquote>&ldquo;It has transformed the way we handle incoming calls, ensuring every caller is greeted promptly, professionally, and with consistent accuracy. Since implementing it, we've noticed improved efficiency, fewer missed opportunities, and a more polished first impression for our facility.&rdquo;</blockquote><figcaption><b>Jean Perez</b><span>Administrator, Santa Clarita Post Acute</span></figcaption></figure>
@@ -536,12 +543,12 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
 .fg img{height:44px;width:auto;margin-bottom:14px}
 .fl{display:flex;flex-wrap:wrap;gap:10px 26px;border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px}
 .fl a{color:#C2CDE2;text-decoration:none}.fl .so{margin-left:auto;display:flex;gap:20px}
-@media(max-width:860px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fl .so{margin-left:0}}
+@media(max-width:860px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}.fl .so{margin-left:0}}
 </style>
 <footer class="ftr2">
   <div class="wrap">
     <div class="fg">
-      <div><img src="/media/rise-logo-white.webp" alt="Rise AI Solutions" width="119" height="44" loading="lazy"><p>AI reception for businesses that live on their phones.</p><p style="margin-top:10px">6543 N Landmark Dr #1143<br>Park City, UT 84098<br><a href="tel:+14352928933" style="display:inline">435-292-8933</a><br><a href="mailto:support@risesolutions.ai" style="display:inline">support@risesolutions.ai</a></p></div>
+      <div><img src="/media/rise-logo-white.webp" alt="Rise AI Solutions" width="119" height="44" loading="lazy"><p>AI reception for businesses that live on their phones.</p><p style="margin-top:10px"><span class="nw">6543 N Landmark Dr #1143</span><br>Park City, UT 84098<br><a href="tel:+14352928933" style="display:inline">435-292-8933</a><br><a href="mailto:support@risesolutions.ai" style="display:inline">support@risesolutions.ai</a></p></div>
       <div><b>Products</b><a href="/riseai-reception">Rise Reception</a><a href="/rise-messaging">Rise Messaging</a><a href="/digitalmarketing">Digital Marketing</a></div>
       <div><b>Who we serve</b><a href="/senior-living">Senior Living</a><a href="/ai-receptionist-for-nursing-homes">Nursing Homes</a><a href="/ai-receptionist-for-assisted-living">Assisted Living</a><a href="/healthcare">Healthcare</a><a href="/real-estate">Real Estate</a></div>
       <div><b>Company</b><a href="/about-us">About Us</a><a href="/blogs">Blog</a><a href="/faqs">FAQs</a><a href="/contact">Contact Us</a><a href="/clientsupport">Client Support</a></div>
