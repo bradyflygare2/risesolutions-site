@@ -4,7 +4,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-p,li,blockquote,figcaption,.pc p,.cov p{text-wrap:pretty}
+blockquote{text-wrap:pretty}
 h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
 h2{font-size:clamp(34px,4.4vw,54px)}
 p{margin:0}
@@ -24,7 +24,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible,in
 .glass{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07)),rgba(16,30,60,.42);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 24px 60px rgba(4,12,30,.35)}
 .photo{background-image:linear-gradient(90deg,rgba(8,18,40,.95) 0%,rgba(8,18,40,.8) 45%,rgba(8,18,40,.5) 100%),url(/media/media-5beb515f-31d7-4a83-8270-14aadef20de4.webp);background-size:cover;background-position:center;color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){.shop{padding:24px!important}h2{font-size:30px!important}}
+@media(max-width:600px){.shop{padding:24px!important}h2{font-size:30px!important}.lead,p{max-width:none!important}}
 /* Phones: shrink type before wrapping so short items stay on one line (site rule). Never below 14px. */
 @media(max-width:600px){
 body{font-size:16px!important}
@@ -273,7 +273,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
       <div>
         <p class="ey">AI reception for every business</p>
         <h1><span class="nw">Every call answered.</span> <span class="nw">Even at 7 pm.</span></h1>
-        <p class="lead">Your front desk works <span class="nw">40 hours</span> a week. Your phones ring all <span class="nw">168.</span> Rise answers every call, text and message on the number you already have, books the appointment and sends your team the details.</p>
+        <p class="lead">Rise answers every call, text and message on the number you already have, books the appointment and sends your team the details.</p>
         <div class="ctas"><a class="btn o" href="#call">Get a free customer experience call</a><a class="btn g" href="https://link.risesolutions.ai/widget/bookings/bradyriseconsult" data-book>Book a 30-minute visit</a></div>
         <small>Demo line: <a class="nw" href="tel:+14355039107" style="font-weight:700">435-503-9107</a></small>
       </div>
@@ -315,7 +315,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
   <div class="wrap">
     <div class="ptop">
       <div><p class="ey">The coverage problem</p><h2>Your front desk is staffed <span class="nw">40 hours</span> a week. The phone rings <span class="nw">all 168.</span></h2></div>
-      <p class="lead">One receptionist is 40 hours a week. The other 128 hours get covered by whoever can be pulled away.</p>
+      <p class="lead">The other <span class="nw">128 hours</span> get covered by whoever can be pulled away from their real job.</p>
     </div>
     <div class="week" id="week" role="img" aria-label="A week of 168 hours: a receptionist covers 40 weekday hours, 128 hours have no one assigned"></div>
     <div class="leg"><span><i style="background:#9DBBFF"></i>Receptionist at the desk: 40 hours</span><span><i style="background:var(--navy)"></i>Nobody assigned: 128 hours</span></div>
