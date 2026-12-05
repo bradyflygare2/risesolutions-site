@@ -88,6 +88,12 @@ for (const url of MAINS) {
     body = body.slice(0, m0) + '\n' + [team, secs[1], secs[2], secs[5], secs[6]].join('\n') + '\n' + body.slice(m1);
     }
   }
+  if (url === '/faqs') {
+    // Dec 4, 2026 (Brady): the hero chat showed "What languages does the AI support?" with no answer, next to the phone-system answer. Drop it.
+    body = body.replace(/<div class="gx-b q b3">What languages does the AI support\?<\/div><div class="gx-b a gx-typing b4"><i><\/i><i><\/i><i><\/i><\/div>/, '');
+    // We do not claim the AI handles emergencies.
+    body = body.replace('It can schedule callbacks, handle emergencies, provide information', 'It can schedule callbacks, route urgent calls to your staff right away, provide information');
+  }
   if (url === '/senior-living') {
     // Nov 25, 2026: Brady removed the "Why Rise AI / Built for senior living buildings" section.
     body = body.replace(/<section class="sec tint">\s*<div class="wrap">\s*<div class="center rv">\s*<span class="eyebrow">Why Rise AI<\/span>[\s\S]*?<\/section>\n?/, '');
