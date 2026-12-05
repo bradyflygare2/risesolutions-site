@@ -1,0 +1,28 @@
+name: Refresh pages from the live GHL site
+on:
+  workflow_dispatch:
+  push:
+    branches: [new-home-senior-living]
+    paths: ['tools/capture.js', '.github/workflows/capture.yml']
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/capture.js
+      - run: node tools/extract.js
+      - run: node tools/blog-extract.js
+      - run: node tools/images.js
+      - run: node build.js
+      - name: Commit the refreshed pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add capture src public
+          git diff --cached --quiet || git commit -m "Refresh pages, posts and media from the live GHL site"
+          git push

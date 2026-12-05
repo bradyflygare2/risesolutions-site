@@ -70,9 +70,10 @@ for (const url of MAINS) {
     // Nov 25, 2026: Meet the team first, then Our story and Brady's path. Intro and How Rise works removed.
     const m0 = body.indexOf('<main id="main">') + '<main id="main">'.length, m1 = body.indexOf('</main>');
     const secs = body.slice(m0, m1).match(/<section[\s\S]*?<\/section>/g);
-    if (secs.length !== 7) throw new Error('about-us sections changed');
+    if (secs.length === 7) {
     const team = secs[3].replace('<h2>The people behind&#160;Rise&#160;AI</h2>', '<h1>The people behind&#160;Rise&#160;AI</h1>');
     body = body.slice(0, m0) + '\n' + [team, secs[1], secs[2], secs[5], secs[6]].join('\n') + '\n' + body.slice(m1);
+    }
   }
   if (url === '/senior-living') {
     // Nov 25, 2026: Brady removed the "Why Rise AI / Built for senior living buildings" section.
@@ -80,13 +81,21 @@ for (const url of MAINS) {
   }
   if (url === '/') {
     body = body.replace('<span class="eyebrow">For senior living, real estate and growing businesses</span>\n', '');
-    const cta = body.match(/<div class="hero-ctas">[\s\S]*?<\/a><\/div>/)[0];
+    const ctaM = body.match(/<div class="hero-ctas">[\s\S]*?<\/a><\/div>/);
     const end = '</li></ul></div></section>';
-    const i = body.indexOf('<section class="trust"'); const j = body.indexOf(end, i);
-    body = body.slice(0, j) + '</li></ul>' + cta.replace('class="hero-ctas"', 'class="hero-ctas cta-m"') + '</div></section>' + body.slice(j + end.length);
+    const i = body.indexOf('<section class="trust"'); const j = i < 0 ? -1 : body.indexOf(end, i);
+    if (ctaM && j > 0 && !body.includes('cta-m')) body = body.slice(0, j) + '</li></ul>' + ctaM[0].replace('class="hero-ctas"', 'class="hero-ctas cta-m"') + '</div></section>' + body.slice(j + end.length);
     headOut += `<style id="rz-home-fixes">\n${HOME_CSS}</style>\n`;
   }
-  const slug = url === '/' ? 'home' : url.slice(1);
+  // Dec 4, 2026: the home page is the new design in src/pages/home. The live GHL home is kept in src/embed/
+  // as the source of the orb hero that staffhuddle.ai embeds.
+  if (url === '/') {
+    fs.mkdirSync(path.join(ROOT, 'src/embed'), { recursive: true });
+    fs.writeFileSync(path.join(ROOT, 'src/embed/hero-head.html'), headOut);
+    fs.writeFileSync(path.join(ROOT, 'src/embed/hero-body.html'), body + '\n');
+    continue;
+  }
+  const slug = url.slice(1);
   fs.mkdirSync(path.join(ROOT, 'src/pages', slug), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'src/pages', slug, 'head.html'), headOut);
   fs.writeFileSync(path.join(ROOT, 'src/pages', slug, 'body.html'), body + '\n');
