@@ -11,7 +11,7 @@
 @media(max-width:900px){.top nav{display:none}}
 </style>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/" aria-label="Rise AI Solutions home"><img src="/media/media-8bdab5e2-9bd0-4e5f-8817-d51735437902.webp" alt="Rise AI Solutions" width="127" height="40"></a>
+  <a class="logo" href="/" aria-label="Rise AI Solutions home"><img src="/media/rise-logo-white.webp" alt="Rise AI Solutions" width="108" height="40"></a>
   <nav aria-label="Main"><a href="/riseai-reception">Rise Reception</a><a href="/rise-messaging">Rise Messaging</a><a href="/senior-living">Senior Living</a><a href="/about-us">About</a><a href="/blogs">Blog</a><a href="/faqs">FAQs</a></nav>
   <a class="btn main" href="#call">Get a customer experience call</a>
 </div></header>
@@ -46,9 +46,9 @@
   <div class="wrap">
     <div>
       <h1>37% of calls to your buildings come in after the front desk goes home.</h1>
-      <p class="lede">Rise answers every call to your nursing homes and assisted living buildings, day and night, on the phone number you already have. Admissions get captured. Families get answers. Applicants get a link before they call your competitor.</p>
+      <p class="lede">Rise answers every call to your nursing homes and assisted living buildings, day and night, on the phone number you already have. Admissions get captured. Families get answers. Applicants get the application link during the call.</p>
       <div class="ctas"><a class="btn main" href="#call">Get a free customer experience call</a><a class="btn ghost" href="#demo">Talk to the receptionist</a></div>
-      <small>Built by a licensed nursing home administrator. HIPAA ready with a signed BAA.</small>
+      <small>Built by a licensed nursing home administrator. Or call our demo line: <b style="white-space:nowrap">435-503-9107</b></small>
     </div>
     <div class="log" role="img" aria-label="Example after-hours call log showing six calls answered between 5:42 pm and 11:18 pm">
       <header><b>Main line, after hours</b><span class="live">Rise answering</span></header>
@@ -258,19 +258,21 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
 :root[data-theme=dark] .fact strong{color:#9DBBFF}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fact strong{color:#9DBBFF}}
 .fact h3{margin:14px 0 8px}.fact p{color:var(--muted);font-size:16px}
+.shop{margin-top:48px;padding:28px;border-radius:12px;background:var(--alt)}.shop h3{margin-bottom:8px}.shop p{color:var(--muted);font-size:16px;margin:0 0 6px}.shopg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:18px 0}.shopg div{color:var(--muted);font-size:16px}.shopg b{display:block;font:700 clamp(36px,4vw,48px)/1.1 "Schibsted Grotesk",sans-serif;color:var(--ink)}@media(max-width:640px){.shopg{grid-template-columns:minmax(0,1fr)}}
 .src{font-size:14px;color:var(--muted);margin-top:24px}
 @media(max-width:760px){.facts .grid{grid-template-columns:minmax(0,1fr)}.fact+.fact{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 </style>
 <section class="facts band" id="problem">
   <div class="wrap">
     <h2>This is not a staffing problem. It is a coverage gap.</h2>
-    <p class="lede" style="margin-top:16px">Your front desk works business hours. Families, hospital case managers and job seekers do not. We looked at more than 300,000 calls to senior living buildings to see what happens after 5 pm.</p>
+    <p class="lede" style="margin-top:16px">Your front desk works business hours. Families, hospital case managers and job seekers do not. We looked at over 300,000 calls to senior living buildings to see what happens after 5 pm.</p>
     <div class="grid">
       <div class="fact"><strong>37%</strong><h3>of all calls arrive after hours</h3><p>Nights, weekends and holidays. Most of them land on a voicemail box or a nurse who should be with a resident.</p></div>
       <div class="fact"><strong>1 in 5</strong><h3>admissions calls come after hours</h3><p>21% of families looking for placement call when nobody from admissions is there to pick up. They call the next building on the list.</p></div>
-      <div class="fact"><strong>20%</strong><h3>of job calls come after hours</h3><p>CNAs and nurses call after their shift ends. The first building that responds usually gets the hire.</p></div>
+      <div class="fact"><strong>20%</strong><h3>of employee interest calls come after hours</h3><p>CNAs and nurses call after their shift ends. The first building that responds usually gets the hire.</p></div>
     </div>
-    <p class="src">Source: Rise call data across senior living buildings. Read the full <a href="https://staffhuddle.ai">after-hours call brief</a>.</p>
+    <div class="shop"><h3>We called 323 nursing homes after hours</h3><p>Thursday evenings and Saturday mornings, with a scripted family inquiry. No building was named.</p><div class="shopg"><div><b>42.4%</b>never answered the phone</div><div><b>40.9%</b>told the caller to call back Monday</div><div><b>83.3%</b>took no name or number</div></div><p>That means 5 of 6 families were never followed up.</p></div>
+    <p class="src">Source: Rise call data across senior living buildings and the Rise mystery shopping study, summer 2026. Read the full <a href="https://staffhuddle.ai">after-hours call brief</a>.</p>
   </div>
 </section>
 
@@ -292,15 +294,15 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
 <section class="cost band" id="cost">
   <div class="wrap">
     <h2>What the gap costs your portfolio</h2>
-    <p class="lede" style="margin-top:16px">Put in your own numbers. The 21% after-hours share comes from our call data. The defaults are typical figures. Change any of them to yours.</p>
+    <p class="lede" style="margin-top:16px">Put in your own numbers. The 21% after-hours share comes from our call data. Everything else is yours.</p>
     <div class="calc">
       <form class="inputs" id="calc" onsubmit="return false">
         <label>Buildings in your portfolio<input id="b" type="number" min="1" value="12" inputmode="numeric"></label>
         <label>Admissions inquiries per building per month<input id="q" type="number" min="0" value="40" inputmode="numeric"></label>
         <label>Share of after-hours inquiries that never reach admissions<span>Voicemail, hang-ups, no callback the next morning</span><input id="m" type="number" min="0" max="100" value="50" inputmode="numeric"></label>
         <label>Your inquiry to admit rate (%)<input id="c" type="number" min="0" max="100" value="20" inputmode="numeric"></label>
-        <fieldset class="type"><legend>Building type</legend><label><input type="radio" name="t" value="15000" checked> Skilled nursing</label><label><input type="radio" name="t" value="8500"> Assisted living</label></fieldset>
-        <label>Revenue per resident per month ($)<span>About $15,000 in skilled nursing and $8,500 in assisted living. Change it to yours.</span><input id="v" type="number" min="0" value="15000" inputmode="numeric"></label>
+        
+        <label>Revenue per resident per month ($)<span>Use your own number for this building type.</span><input id="v" type="number" min="0" placeholder="Enter your monthly rate" inputmode="numeric"></label>
         <label>Average length of stay in months<span>Leave at 1 to count only the first month.</span><input id="s" type="number" min="1" step="0.5" value="1" inputmode="decimal"></label>
       </form>
       <div class="out" aria-live="polite">
@@ -329,7 +331,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
     <p class="lede" style="margin-top:16px">Two products that close the gap. Use them full time, as backup when the desk is busy or only after hours.</p>
     <div class="cols">
       <div class="prod"><h3>Rise Reception</h3><p>A voice receptionist that answers your main line the way your best front desk person would.</p>
-        <ul><li>Captures admissions inquiries and books tours on your calendar</li><li>Answers family questions about visiting hours, directions and billing</li><li>Texts job applications to callers in the middle of the call</li><li>Transfers to staff when a caller needs a person</li><li>Speaks more than 50 languages</li><li>Picks up after 3 rings as backup, or covers nights and weekends</li></ul></div>
+        <ul><li>Captures admissions inquiries and books tours on your calendar</li><li>Answers family questions about visiting hours, directions and billing</li><li>Captures employee interest leads and texts the application link during the call</li><li>Routes and transfers to the right person, department or resident room</li><li>Captures staff call-outs instead of sending them to a supervisor's cell</li><li>Speaks more than 50 languages</li><li>Daily call logs and summaries, with every call recorded and transcribed</li></ul></div>
       <div class="prod"><h3>Rise Messaging</h3><p>The same coverage for texts, Facebook and Instagram messages and website chat.</p>
         <ul><li>Replies to every message in seconds, day or night</li><li>Books tours and sends follow-ups</li><li>Hands warm leads to admissions with the full conversation</li><li>Logs every inquiry so nothing lives in one person's inbox</li></ul></div>
     </div>
@@ -356,7 +358,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
       <li><h3>We call after hours</h3><p>We place a real admissions call after the front desk closes and record what happens.</p></li>
       <li><h3>You get the result by text</h3><p>Answered or not, how long it rang and where the call ended up. Forward it to whoever needs to see it.</p></li>
     </ol>
-    <div class="golive"><span><b>Go live in 3 to 5 days</b> after a short setup call</span><span><b>No new hardware</b> and no new phone number</span><span><b>Start with one building</b> and expand from there</span></div>
+    <div class="golive"><span><b>Live in 3 to 5 days</b>, testing included</span><span><b>No new hardware</b> and no new phone number</span><span><b>30-day money-back</b> quality guarantee</span></div>
   </div>
 </section>
 
@@ -366,6 +368,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
 .quotes blockquote{margin:0 0 18px;font:500 20px/1.4 "Schibsted Grotesk",sans-serif;flex:1}
 .quotes figcaption{font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 .quotes figcaption b{color:var(--ink);display:block}
+.res{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:2px solid var(--ink);padding-top:24px;color:var(--muted);font-size:16px}.res b{display:block;font:700 clamp(36px,4vw,48px)/1.1 "Schibsted Grotesk",sans-serif;color:var(--blue)}@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
 .logos{margin-top:56px;display:flex;flex-wrap:wrap;gap:14px 36px;color:var(--muted);font:600 16px "Schibsted Grotesk",sans-serif}
 @media(max-width:860px){.quotes .grid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -375,9 +378,9 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
     <div class="grid">
       <figure><blockquote>"Using Rise AI Reception has been a game changer. This is an amazing use of AI technology for SNF and senior living buildings."</blockquote><figcaption><b>Keith Levine</b>Administrator, Arcadia Care Center</figcaption></figure>
       <figure><blockquote>"Rise AI Solution's Virtual Receptionist replaced our phone tree, working from a triage matrix we designed together."</blockquote><figcaption><b>Simon Knight</b>VP, IT and Operations Solutions, LeadingAge</figcaption></figure>
-      <figure><blockquote>"Rise AI Reception has been incredible for our building."</blockquote><figcaption><b>Jeremy Frehner</b>Administrator, Seasons Healthcare and Rehabilitation</figcaption></figure>
+      <figure><blockquote>"Rise AI Reception has been incredible for our building. We're capturing admission contact details and turning those leads into improved census."</blockquote><figcaption><b>Jeremy Frehner</b>Administrator, Seasons Healthcare and Rehabilitation</figcaption></figure>
     </div>
-    <div class="logos" aria-label="Organizations using Rise"><span>LeadingAge</span><span>Avalon Health Care Group</span><span>Arcadia Care Center</span><span>Seasons Healthcare and Rehabilitation</span><span>Santa Clarita Post Acute</span><span>International Equity Partners</span></div>
+    <div class="res"><div><b>94%</b>of callers who stated a need were transferred to the right place</div><div><b>18.8 sec</b>median time from answer to transfer</div><div><b>70%</b>of applicants texted the link during the call complete it</div></div>
   </div>
 </section>
 
@@ -396,10 +399,10 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
     <img class="photo" src="/media/media-685b4de186aedb35efe0ad9d.webp" alt="Brady Flygare, founder of Rise AI Solutions" width="320" height="400" loading="lazy">
     <div>
       <h2>Built by someone who ran the building</h2>
-      <p class="lede" style="margin-top:16px">Brady Flygare spent 25 years running skilled nursing and assisted living buildings before he started Rise. He has been the administrator who walks in Monday morning to a full voicemail box. He built Rise to fix the problem he lived with.</p>
+      <p class="lede" style="margin-top:16px">Brady Flygare spent 25 years in senior living, 20 of them as an administrator, before he started Rise. He has been the administrator who walks in Monday morning to a full voicemail box. He built Rise to fix the problem he lived with.</p>
       <ul class="creds">
         <li>Licensed nursing home administrator in Utah and Nevada</li>
-        <li>Former COO of Desert Care Facilities</li>
+        <li>Seven years as COO of Desert Care Facilities</li>
         <li>Two-time Executive Director of the Year</li>
         <li>Former board member, Nevada Health Care Association</li>
       </ul>
@@ -414,17 +417,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
 @media(max-width:860px){.trust .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.trust .grid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="trust band">
-  <div class="wrap">
-    <h2>Ready for healthcare compliance review</h2>
-    <div class="grid">
-      <div><h3>BAA signed first</h3><p>Every healthcare and senior living client signs a Business Associate Agreement before go-live.</p></div>
-      <div><h3>HIPAA and SOC 2</h3><p>Rise runs on HIPAA and SOC 2 compliant platforms.</p></div>
-      <div><h3>Your phone system</h3><p>Works with the system and numbers you already have.</p></div>
-      <div><h3>Every call logged</h3><p>Recordings, transcripts and outcomes your team can review.</p></div>
-    </div>
-  </div>
-</section>
+
 
 <style>
 .faq{background:var(--alt)}
@@ -441,9 +434,10 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
     <h2>Questions operators ask</h2>
     <div style="margin-top:24px">
       <details><summary>Do we have to change our phone system?</summary><p>No. Rise works with your existing phone system and keeps your current numbers. Calls forward to Rise based on the coverage you choose.</p></details>
-      <details><summary>What coverage options are there?</summary><p>Full time, backup after 3 rings, after hours only or weekends only. Many operators start with after hours and expand.</p></details>
+      <details><summary>What coverage options are there?</summary><p>Full time, backup after 3 rings, or after hours (nights, weekends and holidays). Many operators start with after hours and expand.</p></details>
       <details><summary>What happens when a caller needs a real person?</summary><p>Rise transfers the call to the right staff member based on rules you set, the same way your receptionist would.</p></details>
-      <details><summary>How long does it take to go live?</summary><p>Most buildings are live in 3 to 5 days. We gather your building details, build and test, then turn it on.</p></details>
+      <details><summary>How long does it take to go live?</summary><p>Most buildings are live in 3 to 5 days, testing included, with call logs from day one. We install and manage it, so there is no new system for your team to learn.</p></details>
+      <details><summary>Does it work with PointClickCare?</summary><p>Rise is an approved PointClickCare Marketplace Partner.</p></details>
       <details><summary>Is it HIPAA compliant?</summary><p>Yes. Rise runs on HIPAA and SOC 2 compliant platforms, and we sign a BAA with every healthcare client before go-live.</p></details>
       <details><summary>How do we roll this out across 10 or 20 buildings?</summary><p>Start with one or two buildings, review the call data together, then roll out to the rest with the same setup. Corporate gets reporting across every building.</p></details>
     </div>
@@ -495,7 +489,7 @@ document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('h
 </style>
 <footer class="foot band" style="padding-block:56px 32px">
   <div class="wrap">
-    <div><img src="/media/media-8bdab5e2-9bd0-4e5f-8817-d51735437902.webp" alt="Rise AI Solutions" width="146" height="46" loading="lazy" style="display:block;margin-bottom:14px">AI reception for nursing homes and assisted living.<br>6543 N Landmark Dr #1143<br>Park City, UT 84098<br><span style="white-space:nowrap">435-292-8933</span></div>
+    <div><img src="/media/rise-logo-white.webp" alt="Rise AI Solutions" width="124" height="46" loading="lazy" style="display:block;margin-bottom:14px">AI reception for nursing homes and assisted living.<br>6543 N Landmark Dr #1143<br>Park City, UT 84098<br><span style="white-space:nowrap">435-292-8933</span></div>
     <div><b>Products</b><a href="/riseai-reception">Rise Reception</a><a href="/rise-messaging">Rise Messaging</a><a href="#cost">Cost calculator</a></div>
     <div><b>Who we serve</b><a href="/senior-living">Skilled nursing</a><a href="/senior-living">Assisted living</a><a href="/real-estate">Real estate</a><a href="/digitalmarketing">Digital marketing</a></div>
     <div><b>Company</b><a href="/about-us">About</a><a href="/faqs">FAQs</a><a href="/contact">Contact</a><a href="/clientsupport">Client support</a><a href="/blogs">Blog</a><a href="https://www.linkedin.com/company/riseaisolutions">LinkedIn</a><a href="https://www.facebook.com/riseaisolutions">Facebook</a><a href="https://www.instagram.com/riseaisolutions/">Instagram</a></div>
@@ -508,9 +502,9 @@ document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('h
 const calls=[
  ["5:42 pm","Daughter of a hospital patient","Asked about a bed for her father. Tour booked Thursday 10 am.","Tour booked",""],
  ["6:15 pm","Hospital case manager","Referral for a short-term rehab patient. Sent to admissions with notes.","Admissions lead",""],
- ["7:03 pm","CNA job seeker","Application link texted during the call.","Applied","b"],
+ ["7:03 pm","CNA applicant","Application link texted during the call.","Link sent","b"],
  ["8:26 pm","Family member","Asked about visiting hours and parking.","Answered","b"],
- ["9:51 pm","Resident's son","Needed the nurse on 2 West. Transferred.","Transferred","b"],
+ ["9:51 pm","Resident's son","Asked for his mother's room. Transferred.","Transferred","b"],
  ["11:18 pm","Spanish speaker","Asked about Medicaid. Answered in Spanish, callback set.","Callback set",""]
 ];
 const log=document.getElementById('log');
@@ -523,9 +517,8 @@ function calc(){
  const ah=b*q*12*0.21,lost=ah*m*c;
  $('ah').textContent=Math.round(ah).toLocaleString('en-US');
  $('lost').textContent=lost.toFixed(lost<10?1:0);
- $('risk').textContent=fmt(lost*v*st);$('rl').textContent=st===1?'First-month revenue at risk each year':'Revenue at risk each year';
+ $('risk').textContent=v?fmt(lost*v*st):'Add your rate';$('rl').textContent=st===1?'First-month revenue at risk each year':'Revenue at risk each year';
 }
-document.querySelectorAll('[name=t]').forEach(r=>r.addEventListener('change',()=>{$('v').value=r.value;calc()}));
 document.getElementById('calc').addEventListener('input',calc);calc();
 
 
