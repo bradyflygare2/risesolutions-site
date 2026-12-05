@@ -11,6 +11,8 @@ const ROUTES = {
   digitalmarketing: '/digitalmarketing', contact: '/contact', 'about-us': '/about-us', faqs: '/faqs',
   'privacy-policy': '/privacy-policy', 'term-of-service': '/term-of-service', blogs: '/blogs',
   'senior-living': '/senior-living', 'real-estate': '/real-estate', clientsupport: '/clientsupport',
+  'ai-receptionist-for-nursing-homes': '/ai-receptionist-for-nursing-homes',
+  'ai-receptionist-for-assisted-living': '/ai-receptionist-for-assisted-living', healthcare: '/healthcare',
 };
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const rel = (u) => u.replace(SITE, '');

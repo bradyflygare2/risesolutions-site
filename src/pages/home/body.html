@@ -474,6 +474,13 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
     </div>
     <div class="ghl"><iframe src="https://link.risesolutions.ai/widget/form/aneteSXBOsIm6iFyjYeO" id="inline-aneteSXBOsIm6iFyjYeO" title="Free customer experience call" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-id="aneteSXBOsIm6iFyjYeO" data-form-name="Customer Experience Report" style="width:100%;min-height:560px;border:none;border-radius:12px;background:#fff" loading="lazy"></iframe>
 <p class="alt">Form not loading? <a href="https://link.risesolutions.ai/widget/form/aneteSXBOsIm6iFyjYeO" style="color:var(--mint)">Open it in a new tab</a></p></div>
+<script>
+/* Carry ad click IDs (Google Ads gclid, gbraid, wbraid; utm tags; fbclid) into the GHL form, the booking link and links to other pages. */
+(function(){try{var q=new URLSearchParams(location.search),keep=new URLSearchParams();q.forEach(function(v,k){if(/^utm_|^(fbclid|gclid|gbraid|wbraid|am_id)$/i.test(k))keep.set(k,v);});if(![...keep].length)return;
+var add=function(h){var u=new URL(h,location.origin);keep.forEach(function(v,k){if(!u.searchParams.has(k))u.searchParams.set(k,v);});return u.origin===location.origin?u.pathname+u.search+u.hash:u.toString();};
+var f=document.getElementById('inline-aneteSXBOsIm6iFyjYeO');if(f)f.src=add(f.getAttribute('src'));
+document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!h||h[0]==='#'||/^(tel|mailto):/.test(h))return;if(h[0]==='/'||h.indexOf('link.risesolutions.ai')>-1)a.setAttribute('href',add(h));});}catch(e){}})();
+</script>
 <script src="https://link.risesolutions.ai/js/form_embed.js" defer></script>
   </div>
 </section>
@@ -491,7 +498,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
     <div><img src="/media/media-8bdab5e2-9bd0-4e5f-8817-d51735437902.webp" alt="Rise AI Solutions" width="146" height="46" loading="lazy" style="display:block;margin-bottom:14px">AI reception for nursing homes and assisted living.<br>6543 N Landmark Dr #1143<br>Park City, UT 84098<br><span style="white-space:nowrap">435-292-8933</span></div>
     <div><b>Products</b><a href="/riseai-reception">Rise Reception</a><a href="/rise-messaging">Rise Messaging</a><a href="#cost">Cost calculator</a></div>
     <div><b>Who we serve</b><a href="/senior-living">Skilled nursing</a><a href="/senior-living">Assisted living</a><a href="/real-estate">Real estate</a><a href="/digitalmarketing">Digital marketing</a></div>
-    <div><b>Company</b><a href="/about-us">About</a><a href="/faqs">FAQs</a><a href="/contact">Contact</a><a href="/clientsupport">Client support</a><a href="/blogs">Blog</a><a href="https://www.linkedin.com">LinkedIn</a></div>
+    <div><b>Company</b><a href="/about-us">About</a><a href="/faqs">FAQs</a><a href="/contact">Contact</a><a href="/clientsupport">Client support</a><a href="/blogs">Blog</a><a href="https://www.linkedin.com/company/riseaisolutions">LinkedIn</a><a href="https://www.facebook.com/riseaisolutions">Facebook</a><a href="https://www.instagram.com/riseaisolutions/">Instagram</a></div>
     <div class="legal"><span>&copy; 2026 Rise AI Solutions</span><a href="/term-of-service" style="display:inline">Terms of Service</a><a href="/privacy-policy" style="display:inline">Privacy Policy</a></div>
   </div>
 </footer>

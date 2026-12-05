@@ -6,7 +6,8 @@ const zlib = require('zlib');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://risesolutions.ai';
 const KNOWN = ['/', '/riseai-reception', '/rise-messaging', '/digitalmarketing', '/contact', '/about-us', '/faqs',
-  '/privacy-policy', '/term-of-service', '/blogs', '/senior-living', '/real-estate', '/clientsupport'];
+  '/privacy-policy', '/term-of-service', '/blogs', '/senior-living', '/real-estate', '/clientsupport',
+  '/ai-receptionist-for-nursing-homes', '/ai-receptionist-for-assisted-living', '/healthcare'];
 const get = async (url) => {
   const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (risesolutions-site capture)' } });
   if (!r.ok) throw new Error(`${r.status} ${url}`);

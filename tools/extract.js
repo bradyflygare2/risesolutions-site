@@ -12,7 +12,8 @@ const b64 = fs.readdirSync(cap).filter((f) => /^pages\.\d+\.b64$/.test(f))
 const pages = JSON.parse(zlib.gunzipSync(Buffer.from(b64, 'base64')).toString('utf8'));
 
 const MAINS = ['/', '/riseai-reception', '/rise-messaging', '/digitalmarketing', '/contact', '/about-us', '/faqs',
-  '/privacy-policy', '/term-of-service', '/blogs', '/senior-living', '/real-estate', '/clientsupport'];
+  '/privacy-policy', '/term-of-service', '/blogs', '/senior-living', '/real-estate', '/clientsupport',
+  '/ai-receptionist-for-nursing-homes', '/ai-receptionist-for-assisted-living', '/healthcare'];
 const SKIP_STYLE = ['--transparent: transparent', '--sticky-header-height', '.c-row>.inner{flex-direction', 'Font Awesome',
   '--animate-duration', '.testimonial-modal-overlay', 'html,body{background:#EAF3FF!important'];
 const dec = (h) => { const k = parseInt(h.slice(0, 2), 16); let s = ''; for (let i = 2; i < h.length; i += 2) s += String.fromCharCode(parseInt(h.slice(i, i + 2), 16) ^ k); return s; };
@@ -33,8 +34,20 @@ for (const url of MAINS) {
   for (const m of head.matchAll(/<link\b[^>]*>/g)) if (/rel="(canonical|icon|apple-touch-icon)"/.test(m[0])) keep.push(m[0]);
   for (const m of head.matchAll(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g)) keep.push(m[0]);
   for (const m of head.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)) if (!SKIP_STYLE.some((k) => m[1].includes(k))) keep.push(`<style>${m[1]}</style>`);
-  let body = (h.match(/<!-- RB-START [\s\S]*?<!-- RB-END[^>]*-->/g) || []).join('\n');
+  // Outermost custom code blocks only: a block can hold another block (home does since Dec 2026).
+  const blocks = []; let from = 0, m0;
+  const startRe = /<!-- RB-START (\S+) (\S+) -->/g;
+  while ((m0 = startRe.exec(h))) {
+    if (m0.index < from) continue;
+    const endTag = `<!-- RB-END ${m0[1]} ${m0[2]} -->`;
+    const e = h.indexOf(endTag, m0.index);
+    if (e < 0) continue;
+    blocks.push(h.slice(m0.index, e + endTag.length)); from = e + endTag.length;
+  }
+  let body = blocks.join('\n');
   body = cleanEmail(body);
+  // Dec 4, 2026: Google Ads test starts Dec 14; pass gbraid and wbraid along with gclid.
+  body = body.split('fbclid|gclid|am_id').join('fbclid|gclid|gbraid|wbraid|am_id');
   const hdr = body.match(/<header class="hdr"[\s\S]*?<\/header>/)[0];
   const ftr = body.match(/<footer class="ftr"[\s\S]*?<\/footer>/)[0];
   if (url === '/') { header = hdr.split(' aria-current="page"').join(''); footer = ftr; }
