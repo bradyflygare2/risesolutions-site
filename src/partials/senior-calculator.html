@@ -1,0 +1,37 @@
+<!-- Senior living cost calculator, moved off the homepage Dec 4, 2026. For the senior living pages. Needs the calc() script from git history (home body, commit 1a789d1). -->
+<style>
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,64px);align-items:center}
+.calc h2{margin-bottom:18px}
+.fi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.fi label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-size:15px;font-weight:600}.fi label.w{grid-column:1/-1}
+.fi input{font:500 17px Geist,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;min-height:48px;width:100%;color:var(--ink);background:#fff}
+.out{background:var(--navy);color:#fff;border-radius:28px;padding:clamp(28px,4vw,48px)}
+.out .big{display:block;font-size:clamp(64px,8vw,96px);font-weight:600;letter-spacing:-.05em;line-height:1;margin:10px 0}
+.out p,.out span{color:#C2CDE2}.out .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.18);padding-top:14px;margin-top:14px}.out .row b{color:#fff;white-space:nowrap}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.fi{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="cost">
+  <div class="wrap calc">
+    <div>
+      <p class="ey">Cost calculator</p>
+      <h2>What the gap costs your portfolio</h2>
+      <p class="lead">Put in your own numbers. The 21% after-hours share comes from our call data. Everything else is yours.</p>
+      <form class="fi" id="calc" onsubmit="return false">
+        <label>Buildings<input id="b" type="number" min="1" value="12" inputmode="numeric"></label>
+        <label>Inquiries a month, each<input id="q" type="number" min="0" value="40" inputmode="numeric"></label>
+        <label>After-hours missed (%)<input id="m" type="number" min="0" max="100" value="50" inputmode="numeric"></label>
+        <label>Inquiry to admit rate (%)<input id="c" type="number" min="0" max="100" value="20" inputmode="numeric"></label>
+        <label class="w">Revenue per resident per month ($)<input id="v" type="number" min="0" placeholder="Enter your monthly rate" inputmode="numeric"></label>
+        <label class="w">Average stay in months<input id="s" type="number" min="1" step="0.5" value="1" inputmode="decimal"></label>
+      </form>
+    </div>
+    <div class="out" aria-live="polite">
+      <span>After-hours admissions inquiries a year</span>
+      <b class="big" id="lost">0</b>
+      <p id="riskl">Add your monthly rate to see the revenue at risk.</p>
+      <div class="row"><span>After-hours inquiries a year</span><b id="ah">0</b></div>
+      <div class="row"><span>Revenue at risk a year</span><b id="risk">Add your rate</b></div>
+    </div>
+  </div>
+</section>
