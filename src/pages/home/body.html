@@ -40,7 +40,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible,in
 body{font-size:16px!important}
 .lead,.hero .lead{font-size:17px!important}
 .ey{font-size:14.5px!important}
-.perks{padding:18px 20px!important;gap:10px!important;font-size:14.5px!important}.perks span{white-space:nowrap}
+
 .pcard{padding:22px 18px!important}.pcard li{font-size:14.5px!important;gap:9px}.pcard li svg{width:17px;height:17px}.pcard>p{font-size:15px!important}
 .pc{padding:20px 18px}.pc h3{font-size:17px!important}
 .cov p,.pc p,.steps p,.story .lead{font-size:15.5px!important}
@@ -49,7 +49,8 @@ body{font-size:16px!important}
 .btn{font-size:16px!important;padding:0 20px}
 .ctas .btn{white-space:nowrap}
 }
-.howbtn{margin:8px 0 32px}</style>
+.howbtn{margin:8px 0 32px}.perks{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;padding:4px 0!important;text-align:center}.perks span{display:flex;flex-direction:column;gap:4px;padding:20px 14px;font-size:15px}.perks span+span{border-left:1px solid rgba(255,255,255,.14)}.perks b{font-size:17px;line-height:1.25;white-space:nowrap}.perks i{font-style:normal;opacity:.75}
+@media(max-width:760px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}.perks span{padding:18px 10px;font-size:14.5px}.perks span+span{border-left:0}.perks span:nth-child(odd){border-right:1px solid rgba(255,255,255,.14)}.perks span:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.14)}.perks b{font-size:16px}}</style>
 
 <style>
 .top{position:sticky;top:0;z-index:50;padding:12px max(3vw,12px)}
@@ -462,12 +463,12 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
       <li><h3>You get the result by text</h3><p>Answered or not, how long it rang and where the call ended up.</p></li>
     </ol>
     <p class="howbtn"><a class="btn o" href="#call">Get a free customer experience report</a></p>
-    <div class="perks glass"><span><b>Live in 3 to 5 days</b>, testing included</span><span><b>Installed and managed</b> for you</span><span><b>No new phones</b> or numbers</span><span><b>30-day</b> money-back quality guarantee</span></div>
+    <div class="perks glass"><span><b>Testing included</b><i>before you go live</i></span><span><b>Fully managed</b><i>installed and run for you</i></span><span><b>No new phones</b><i>or numbers</i></span><span><b>30-day money back</b><i>quality guarantee</i></span></div>
   </div>
 </section>
 
 <style>
-.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin:44px 0 28px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink);margin:44px 0 28px}
 .cred{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;margin:0 0 36px;padding:20px 26px;border-radius:18px;background:var(--tint)}
 .cred p{font-weight:600;color:var(--ink);margin-right:auto}
 .cred div{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.cred b{font-size:24px;font-weight:700;color:var(--blue);letter-spacing:-.02em}.cred span{color:var(--mut);font-size:15px}
@@ -490,7 +491,6 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
     <h2>What happens when every call gets answered</h2>
     <div class="res">
       <div><b>94%</b><span>of callers who stated a need were transferred to the right place. The rest leave a full message that is emailed or texted to your team.</span></div>
-      <div><b>18.8 sec</b><span>median time from answer to transfer</span></div>
       <div><b>70%</b><span>of applicants texted the link during the call complete it. Every applicant's name and number is captured either way.</span></div>
     </div>
     <div class="cred"><p>Led by senior living operators</p><div><b>25 years</b><span>in senior living</span></div><div><b>20 years</b><span>as an administrator</span></div><div><b>7 years</b><span>as COO</span></div><a href="/about-us">About Rise AI</a></div>
