@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1124">
 <title>Rise AI | Every call answered, even at 7 pm (design option B)</title>
 <link rel="icon" href="/media/favicon-512x512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=Instrument+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/alt/style.css">
 <link rel="stylesheet" href="/alt/orb.css">
 </head>
@@ -17,9 +18,9 @@
 
 <header class="nav">
   <div class="container nav__in">
-    <a class="nav__mark" href="/alt/" aria-label="Rise AI Solutions home"><img src="/alt/rise-logo-ink.webp" alt="Rise AI Solutions" width="500" height="186"></a>
+    <a class="nav__mark" href="/alt/" aria-label="Rise AI Solutions home"><img src="/media/rise-logo-white.webp" alt="Rise AI Solutions" width="1000" height="371"></a>
     <nav class="nav__links" aria-label="Main">
-      <a href="#night">How it works</a>
+      <a href="#night">The night</a>
       <a href="#record">After hours</a>
       <a href="#proof">Operators</a>
       <a href="/">Option A</a>
@@ -31,38 +32,53 @@
 <main id="main">
 
 <section class="hero">
-  <div class="hero__light" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="container hero__grid">
-    <div class="hero__text">
+    <div class="hero__text settle">
       <h1>Every call answered, even at 7&nbsp;pm</h1>
-      <p class="lead">Rise answers your main line when the front desk goes home.</p>
+      <p class="lead">Rise answers your main line after the front desk goes home.</p>
       <div class="actions">
         <a class="btn btn--primary" href="https://link.risesolutions.ai/widget/bookings/bradyriseconsult" data-book>Book a 30-minute visit</a>
-        <a class="btn" href="#report">Free customer experience report</a>
+        <a class="btn btn--secondary" href="#report">Free customer experience report</a>
       </div>
-      <p class="hero__note">Demo line <a class="mono" href="tel:+14355039107">435-503-9107</a></p>
+      <p class="note">Demo line <a href="tel:+14355039107">435-503-9107</a></p>
     </div>
 
-    <div class="week" role="img" aria-label="A week as seven compartments. Thursday's call at 7:04 pm, answered by Rise, with the admissions director texted">
-      <div class="week__tray">
-        <div class="cell plastic" style="--t: var(--p-mon)"><b>M</b></div>
-        <div class="cell plastic" style="--t: var(--p-tue)"><b>T</b></div>
-        <div class="cell plastic" style="--t: var(--p-wed)"><b>W</b></div>
-        <div class="cell plastic cell--open" style="--t: var(--p-thu)"><b>T</b></div>
-        <div class="cell plastic" style="--t: var(--p-fri)"><b>F</b></div>
-        <div class="cell plastic" style="--t: var(--p-sat)"><b>S</b></div>
-        <div class="cell plastic" style="--t: var(--p-sun)"><b>S</b></div>
+    <div class="log well well--raised" role="img" aria-label="Sample night log for Maple Grove Senior Living: calls after hours, each answered, with the 7:04 pm admissions inquiry open">
+      <div class="log__bar"><span class="log__name">Maple Grove Senior Living</span><span class="log__tabs"><b>Tonight</b><span>This week</span></span></div>
+      <div class="log__open">
+        <div class="log__detail">
+          <p class="log__time">7:04 pm</p>
+          <p class="log__what">Admissions inquiry</p>
+          <dl>
+            <div><dt>Caller</dt><dd>Daughter</dd></div>
+            <div><dt>Need</dt><dd>Assisted living</dd></div>
+            <div><dt>Tour</dt><dd>Thursday, 10 am</dd></div>
+            <div><dt>Texted</dt><dd>Admissions director, 7:06 pm</dd></div>
+          </dl>
+        </div>
+        <div class="log__said">
+          <p>&ldquo;My dad is being discharged Friday. Do you have an apartment open?&rdquo;</p>
+          <p class="log__rise">&ldquo;I can help. Would a tour Thursday morning work?&rdquo;</p>
+        </div>
       </div>
-      <div class="label week__label">
-        <div class="label__head"><span>Main line</span><span>Thursday</span></div>
-        <p class="label__title">Admissions inquiry <span>7:04 pm</span></p>
-        <p class="label__sub">Daughter, tour for her father</p>
-        <p class="stamp">Answered at 7:04<br>by Rise</p>
-      </div>
-      <ul class="week__tags">
-        <li class="tag"><i aria-hidden="true"></i><span><b>Admissions director</b>Texted at 7:06</span></li>
-        <li class="tag"><i aria-hidden="true"></i><span><b>Tour</b>Thursday at 10</span></li>
-      </ul>
+      <table class="log__rows">
+        <tbody>
+          <tr><td class="t">6:12 pm</td><td>Family</td><td>Visiting hours</td><td class="o">Answered</td></tr>
+          <tr class="is-open"><td class="t">7:04 pm</td><td>Admissions</td><td>Tour booked</td><td class="o">Texted</td></tr>
+          <tr><td class="t">9:31 pm</td><td>Employee interest</td><td>Application link</td><td class="o">Texted</td></tr>
+          <tr><td class="t">2:15 am</td><td>Vendor</td><td>Delivery time</td><td class="o">Emailed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec gap">
+  <div class="container gap__in">
+    <p class="fig fig--huge">128<span>hours</span></p>
+    <div>
+      <h2>A week nobody is at the desk</h2>
+      <p class="lead">Your front desk works 40 hours. Your phone rings all 168.</p>
     </div>
   </div>
 </section>
@@ -71,128 +87,86 @@
   <div class="container">
     <div class="head head--split">
       <h2>One call, start to finish</h2>
-      <p class="lead">A family calls Maple Grove Senior Living after the front desk has gone home.</p>
+      <p class="lead">A family calls after the front desk has gone home.</p>
     </div>
-
-    <ol class="bands">
-      <li class="band plastic" style="--t: var(--p-wed)">
-        <div class="band__text">
-          <span class="band__n">1</span>
-          <h3>Rise answers</h3>
-          <dl class="times">
-            <div><dt>7:04 pm</dt><dd>Answered on the first ring.</dd></div>
-            <div><dt>7:05 pm</dt><dd>Tour booked for Thursday at 10.</dd></div>
-          </dl>
-        </div>
-        <div class="screen">
-          <p class="screen__top"><span>Calling</span><b>Maple Grove Senior Living</b><span>Answered by Rise</span></p>
-          <p class="msg msg--in">My dad is being discharged Friday. Do you have an assisted living apartment open?</p>
-          <p class="msg msg--out">I can help. Would a tour Thursday morning work?</p>
-          <p class="msg msg--in">Thursday at 10 is perfect.</p>
-        </div>
+    <ol class="night">
+      <li>
+        <p class="night__when">7:04 pm</p>
+        <h3>Rise answers</h3>
+        <p>First ring. Questions answered, tour booked for Thursday at 10.</p>
       </li>
-      <li class="band plastic" style="--t: var(--p-fri)">
-        <div class="band__text">
-          <span class="band__n">2</span>
-          <h3>Admissions has it</h3>
-          <dl class="times">
-            <div><dt>7:06 pm</dt><dd>Name, need and tour time, texted to the admissions director.</dd></div>
-          </dl>
-        </div>
-        <div class="screen">
-          <p class="screen__top"><span>Text from</span><b>Rise Reception</b><span>7:06 pm</span></p>
-          <p class="msg msg--in">New admissions inquiry, main line, 7:04 pm.</p>
-          <p class="msg msg--in">Jen Harris, daughter. Her father discharges Friday, needs assisted living. Tour Thu 10 am. Cell <span class="mono">435-555-0142</span></p>
-          <p class="msg msg--out">Got it. I'll call her first thing.</p>
-        </div>
+      <li>
+        <p class="night__when">7:06 pm</p>
+        <h3>Admissions has it</h3>
+        <p>Name, need and tour time, texted to the admissions director.</p>
       </li>
-      <li class="band plastic" style="--t: var(--p-thu)">
-        <div class="band__text">
-          <span class="band__n">3</span>
-          <h3>Nothing waits for Monday</h3>
-          <dl class="times">
-            <div><dt>8:15 am</dt><dd>The first call of the day is a family already booked.</dd></div>
-            <div><dt>Daily</dt><dd>Every call recorded, transcribed and in your call log.</dd></div>
-          </dl>
-        </div>
-        <div class="label label--big">
-          <div class="label__head"><span>Call log</span><span>Thursday</span></div>
-          <p class="label__title">Jen Harris <span>8:15 am</span></p>
-          <p class="label__sub">Called back by admissions. Tour confirmed.</p>
-          <p class="stamp">Followed up<br>8:15 am</p>
-        </div>
+      <li>
+        <p class="night__when">8:15 am</p>
+        <h3>Nothing waits for Monday</h3>
+        <p>The first call of the day is a family already booked. Every call recorded and transcribed.</p>
       </li>
     </ol>
   </div>
 </section>
 
-<section class="sec sec--paper2" id="record">
-  <div class="container record">
+<section class="sec band" id="record">
+  <div class="container">
     <div class="head">
       <h2>After hours, most calls go nowhere</h2>
       <p class="lead">We mystery shopped 375 senior living calls after hours.</p>
     </div>
-    <div class="record__labels">
-      <div class="label label--grey"><div class="label__head"><span>Mystery shop</span><span>375 calls</span></div><p class="label__fig">43.5%</p><p class="label__sub">never reached a person</p></div>
-      <div class="label label--grey"><div class="label__head"><span>Mystery shop</span><span>375 calls</span></div><p class="label__fig">38.1%</p><p class="label__sub">were told to call back Monday</p></div>
-      <div class="label label--grey"><div class="label__head"><span>Mystery shop</span><span>375 calls</span></div><p class="label__fig">84.0%</p><p class="label__sub">had no name or number taken</p></div>
+    <div class="figs">
+      <div><p class="fig">43.5<span>%</span></p><p>never reached a person</p></div>
+      <div><p class="fig">38.1<span>%</span></p><p>were told to call back Monday</p></div>
+      <div><p class="fig">84.0<span>%</span></p><p>had no name or number taken</p></div>
     </div>
     <table class="share">
       <caption>Share of calls that come after hours, across 300,000+ senior living calls Rise has answered</caption>
       <tbody>
-        <tr><th scope="row">All calls</th><td class="num">37%</td></tr>
-        <tr><th scope="row">Admissions calls</th><td class="num">21%</td></tr>
-        <tr><th scope="row">Employee interest calls</th><td class="num">20%</td></tr>
+        <tr><th scope="row">All calls</th><td>37%</td></tr>
+        <tr><th scope="row">Admissions calls</th><td>21%</td></tr>
+        <tr><th scope="row">Employee interest calls</th><td>20%</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<section class="ink">
-  <div class="container">
-    <p class="ink__statement">Your front desk works 40 hours. Your phone rings all 168.</p>
-    <p class="ink__line">Rise covers the other 128, on the number you already have.</p>
-  </div>
-</section>
-
 <section class="sec" id="does">
   <div class="container rows">
-    <div class="head">
-      <h2>What Rise does</h2>
-    </div>
+    <h2>What Rise does</h2>
     <dl class="rows__list">
       <div><dt>Answers every call</dt><dd>First ring, 24/7, in 50+ languages.</dd></div>
-      <div><dt>Books tours and appointments</dt><dd>On your calendar, during the call.</dd></div>
-      <div><dt>Texts links mid-call</dt><dd>Applications, directions and bill pay.</dd></div>
-      <div><dt>Sends callers to the right person</dt><dd><b class="fig">94%</b> of callers who stated a need reached the right place. The rest leave a full message, emailed or texted to your team.</dd></div>
-      <div><dt>Full time, backup or after hours</dt><dd>Every call, after three rings, or nights, weekends and holidays.</dd></div>
+      <div><dt>Books tours</dt><dd>On your calendar, during the call.</dd></div>
+      <div><dt>Texts links</dt><dd>Applications, directions and bill pay, while the caller is on the line.</dd></div>
+      <div><dt>Routes calls</dt><dd>94% of callers who stated a need reached the right place. The rest leave a full message, emailed or texted to your team.</dd></div>
+      <div><dt>Covers your hours</dt><dd>Full time, backup after three rings, or nights, weekends and holidays.</dd></div>
     </dl>
   </div>
 </section>
 
-<section class="sec sec--paper2" id="proof">
-  <div class="container proof">
-    <figure class="proof__lead">
+<section class="sec band" id="proof">
+  <div class="container">
+    <figure class="quote">
       <blockquote>&ldquo;The Receptionist saves significant staff time by intelligently routing calls, taking messages, and sending automated callers and obvious spam calls to voicemail. &hellip; Rise AI are great to work with and we're very happy with the solution.&rdquo;</blockquote>
       <figcaption><b>Simon Knight</b>VP, IT &amp; Operations Solutions, LeadingAge</figcaption>
     </figure>
-    <div class="proof__more">
-      <figure class="label"><blockquote>&ldquo;Rise AI Reception has been incredible for our building. We're capturing admission contact details and turning those leads into improved census. Rise AI team is experienced and has been great to work with.&rdquo;</blockquote><figcaption><b>Jeremy Frehner</b>Administrator, Seasons Healthcare</figcaption></figure>
-      <figure class="label"><blockquote>&ldquo;Using Rise AI Reception has been a game changer. This is an amazing use of AI technology for SNF and senior living buildings.&rdquo;</blockquote><figcaption><b>Keith Levine</b>Administrator, Arcadia Care Center</figcaption></figure>
-      <figure class="label"><blockquote>&ldquo;It has transformed the way we handle incoming calls, ensuring every caller is greeted promptly, professionally, and with consistent accuracy. Since implementing it, we've noticed improved efficiency, fewer missed opportunities, and a more polished first impression for our facility.&rdquo;</blockquote><figcaption><b>Jean Perez</b>Administrator, Santa Clarita Post Acute</figcaption></figure>
+    <div class="quotes">
+      <figure class="well well--raised"><blockquote>&ldquo;Rise AI Reception has been incredible for our building. We're capturing admission contact details and turning those leads into improved census. Rise AI team is experienced and has been great to work with.&rdquo;</blockquote><figcaption><b>Jeremy Frehner</b>Administrator, Seasons Healthcare</figcaption></figure>
+      <figure class="well well--raised"><blockquote>&ldquo;Using Rise AI Reception has been a game changer. This is an amazing use of AI technology for SNF and senior living buildings.&rdquo;</blockquote><figcaption><b>Keith Levine</b>Administrator, Arcadia Care Center</figcaption></figure>
+      <figure class="well well--raised"><blockquote>&ldquo;It has transformed the way we handle incoming calls, ensuring every caller is greeted promptly, professionally, and with consistent accuracy. Since implementing it, we've noticed improved efficiency, fewer missed opportunities, and a more polished first impression for our facility.&rdquo;</blockquote><figcaption><b>Jean Perez</b>Administrator, Santa Clarita Post Acute</figcaption></figure>
     </div>
     <p class="cred">Led by senior living operators: <b>25 years</b> in senior living, <b>20 years</b> as administrator, <b>7 years</b> as COO.</p>
   </div>
 </section>
 
-<section class="ink ink--demo" id="demo">
+<section class="sec" id="demo">
   <div class="container demo">
     <div>
       <h2>Talk to it now</h2>
       <p class="lead">Set up as a senior living front desk. Ask about a tour or visiting hours, in English or Spanish.</p>
-      <p class="hero__note">Or call <a class="mono" href="tel:+14355039107">435-503-9107</a></p>
+      <p class="note">Or call <a href="tel:+14355039107">435-503-9107</a></p>
     </div>
-    <div class="rz"><div class="hero orbhost"><div class="orb-wrap"><div class="orb-card" data-rise-orb data-endpoint="https://guide-api.srv1427184.hstgr.cloud/orb/retell-web-token/senior-living" data-state="idle">
+    <div class="rz"><div class="orbhost"><div class="orb-wrap"><div class="orb-card" data-rise-orb data-endpoint="https://guide-api.srv1427184.hstgr.cloud/orb/retell-web-token/senior-living" data-state="idle">
 <button class="orb-btn" type="button" aria-label="Start a voice call with our AI receptionist" aria-pressed="false"><span class="orb"></span>
 <span class="orb-ico"><svg class="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg></span></button>
 <p class="orb-status" role="status" aria-live="polite"><span class="orb-line">Tap the orb to start a live voice demo.</span></p>
@@ -200,20 +174,20 @@
   </div>
 </section>
 
-<section class="sec" id="report">
-  <div class="container tray-sec">
-    <div class="head">
+<section class="sec band" id="report">
+  <div class="container formsec">
+    <div>
       <h2>Find out what your callers hear tonight</h2>
       <ol class="steps">
         <li><b>Send one main number</b> and your cell.</li>
         <li><b>We call after hours,</b> like a family would.</li>
         <li><b>You get the result by text:</b> answered or not, and where the call ended up.</li>
       </ol>
-      <p class="hero__note">Free customer experience report. No time needed from your team.</p>
+      <p class="note">Free customer experience report. No time needed from your team.</p>
     </div>
-    <div class="tray plastic" style="--t: var(--p-thu)">
+    <div class="formbox">
       <iframe src="https://link.risesolutions.ai/widget/form/aneteSXBOsIm6iFyjYeO" id="inline-aneteSXBOsIm6iFyjYeO" title="Free customer experience report" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-id="aneteSXBOsIm6iFyjYeO" data-form-name="Customer Experience Report" loading="lazy"></iframe>
-      <p class="tray__alt">Form not loading? <a href="https://link.risesolutions.ai/widget/form/aneteSXBOsIm6iFyjYeO">Open it in a new tab</a></p>
+      <p class="note">Form not loading? <a href="https://link.risesolutions.ai/widget/form/aneteSXBOsIm6iFyjYeO">Open it in a new tab</a></p>
     </div>
   </div>
 </section>
@@ -222,18 +196,18 @@
 
 <footer class="foot">
   <div class="container">
-    <img class="foot__mark" src="/alt/rise-logo-ink.webp" alt="Rise AI Solutions" width="500" height="186" loading="lazy">
+    <img class="foot__mark" src="/media/rise-logo-white.webp" alt="Rise AI Solutions" width="1000" height="371" loading="lazy">
     <div class="foot__cols">
       <nav aria-label="Products"><b>Products</b><a href="/riseai-reception">Rise Reception</a><a href="/rise-messaging">Rise Messaging</a><a href="/digitalmarketing">Digital Marketing</a></nav>
       <nav aria-label="Who we serve"><b>Who we serve</b><a href="/senior-living">Senior Living</a><a href="/ai-receptionist-for-nursing-homes">Nursing Homes</a><a href="/ai-receptionist-for-assisted-living">Assisted Living</a><a href="/healthcare">Healthcare</a><a href="/real-estate">Real Estate</a></nav>
       <nav aria-label="Company"><b>Company</b><a href="/about-us">About Us</a><a href="/blogs">Blog</a><a href="/faqs">FAQs</a><a href="/contact">Contact Us</a></nav>
       <div><b>Contact</b><a href="tel:+14352928933">435-292-8933</a><a href="mailto:support@risesolutions.ai">support@risesolutions.ai</a><p>6543 N Landmark Dr #1143<br>Park City, UT 84098</p></div>
     </div>
-    <p class="foot__legal">&copy; 2026 Rise AI Solutions <a href="/term-of-service">Terms of Service</a> <a href="/privacy-policy">Privacy Policy</a></p>
+    <p class="foot__legal"><span>&copy; 2026 Rise AI Solutions</span><a href="/term-of-service">Terms of Service</a><a href="/privacy-policy">Privacy Policy</a></p>
   </div>
 </footer>
 
-<div class="bk" id="bk" role="dialog" aria-modal="true" aria-label="Book a 30-minute visit" hidden><div class="bk__panel"><div class="bk__head"><b>Book a 30-minute visit</b><button type="button" class="btn btn--sm" data-bkclose>Close</button></div><iframe title="Discovery and consultation calendar" id="bkf"></iframe></div></div>
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-label="Book a 30-minute visit" hidden><div class="bk__panel"><div class="bk__head"><b>Book a 30-minute visit</b><button type="button" class="btn btn--secondary btn--sm" data-bkclose>Close</button></div><iframe title="Discovery and consultation calendar" id="bkf"></iframe></div></div>
 
 <script>
 (function(){var CAL='https://link.risesolutions.ai/widget/booking/EQCRatDIy6TH0Ny5EVZZ',bk=document.getElementById('bk'),f=document.getElementById('bkf'),last=null;
