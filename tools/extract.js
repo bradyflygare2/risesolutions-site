@@ -116,6 +116,9 @@ for (const url of MAINS) {
   }
   const slug = url.slice(1);
   fs.mkdirSync(path.join(ROOT, 'src/pages', slug), { recursive: true });
+  // Pages rebuilt in design F (tools/v2pages.py) are the source of truth now: never overwrite them from GHL.
+  const cur = path.join(ROOT, 'src/pages', slug, 'body.html');
+  if (fs.existsSync(cur) && fs.readFileSync(cur, 'utf8').includes('<!--@V2HEADER-->')) { console.log('kept design F page', slug); continue; }
   fs.writeFileSync(path.join(ROOT, 'src/pages', slug, 'head.html'), headOut);
   fs.writeFileSync(path.join(ROOT, 'src/pages', slug, 'body.html'), body + '\n');
 }

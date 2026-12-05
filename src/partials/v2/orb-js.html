@@ -1,0 +1,149 @@
+<script>(function(){
+  var SDK=["https://esm.sh/retell-client-js-sdk@3.0.3","https://cdn.jsdelivr.net/npm/retell-client-js-sdk@3.0.3/+esm"];
+  function loadSdk(){var i=0;function next(){return import(SDK[i]).catch(function(e){i++;if(i<SDK.length)return next();throw e;});}return next();}
+  function splitSentences(msg){
+    if(!msg) return [];
+    return String(msg).split(/(?<=[.!?\u2026])\s+/).filter(Boolean);
+  }
+  function fitLines(el){
+    if(!el) return;
+    var box=el.clientWidth;
+    Array.prototype.forEach.call(el.querySelectorAll(".orb-line"),function(s){
+      s.style.whiteSpace="nowrap";
+      if(box && s.scrollWidth>box) s.style.whiteSpace="normal";
+    });
+  }
+  var TEL_DISP="435-292-8933",TEL_HREF="tel:+14352928933";
+  function appendTextWithTel(el,text){
+    var i=text.indexOf(TEL_DISP);
+    if(i<0){el.appendChild(document.createTextNode(text));return;}
+    if(i>0)el.appendChild(document.createTextNode(text.slice(0,i)));
+    var a=document.createElement("a");
+    a.href=TEL_HREF;a.textContent=TEL_DISP;
+    el.appendChild(a);
+    if(i+TEL_DISP.length<text.length)el.appendChild(document.createTextNode(text.slice(i+TEL_DISP.length)));
+  }
+  function renderStatus(status,msg){
+    var parts=splitSentences(msg);
+    status.textContent="";
+    parts.forEach(function(p){
+      var s=document.createElement("span");
+      s.className="orb-line";
+      appendTextWithTel(s,p);
+      status.appendChild(s);
+    });
+    requestAnimationFrame(function(){fitLines(status);});
+  }
+  document.querySelectorAll("[data-rise-orb]").forEach(function(root){
+    var btn=root.querySelector(".orb-btn"),status=root.querySelector(".orb-status"),orb=root.querySelector(".orb");
+    var endpoint=root.getAttribute("data-endpoint"),client=null,busy=false,raf=null,talking=false;
+    function set(state,msg){root.setAttribute("data-state",state);if(msg!==undefined)renderStatus(status,msg);
+      btn.setAttribute("aria-label",state==="idle"||state==="error"?"Start a voice call with our AI receptionist":"End the call");
+      btn.setAttribute("aria-pressed",state==="live"||state==="talking"?"true":"false");}
+    function level(v){orb.style.setProperty("--lvl",String(Math.min(1,Math.max(0,v))));}
+    function reset(msg,state){busy=false;talking=false;level(0);set(state||"idle",msg);}
+    async function start(){
+      if(busy)return;busy=true;set("connecting","Connecting\u2026 allow microphone access when your browser asks.");
+      try{
+        if(!endpoint||endpoint.indexOf("PLACEHOLDER")>-1)throw new Error("not_configured");
+        var mod=await loadSdk();
+        var r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
+        if(r.status===429)throw new Error("busy");
+        if(!r.ok)throw new Error("token");
+        var d=await r.json();
+        client=new mod.RetellWebClient();
+        client.on("call_started",function(){set("live","Connected. Say hello. Tap the orb to hang up.");});
+        client.on("agent_start_talking",function(){talking=true;set("talking","Rise AI is speaking\u2026");});
+        client.on("agent_stop_talking",function(){talking=false;level(0);set("live","Listening\u2026");});
+        client.on("audio",function(a){if(!talking||!a||!a.length)return;var s=0;for(var i=0;i<a.length;i+=8){s+=a[i]*a[i];}level(Math.sqrt(s/(a.length/8))*4);});
+        client.on("call_ended",function(){client=null;reset("Call ended. Tap the orb to talk again.");});
+        client.on("error",function(){try{client&&client.stopCall();}catch(e){}client=null;reset("We couldn't connect. Try again, or call 435-292-8933.","error");});
+        await client.startCall({accessToken:d.access_token,callId:d.call_id,transport:d.transport,iceServers:d.ice_servers,url:d.url,emitRawAudioSamples:true});
+        busy=false;
+      }catch(e){
+        client=null;var m=String(e&&e.message||e);
+        reset(m==="busy"?"Lots of people are trying the demo right now. Please try again in a few minutes.":
+              m==="not_configured"?"The live demo isn't connected yet. Call 435-292-8933.":
+              /Permission|NotAllowed|denied/i.test(m)?"Microphone access was blocked. Allow it in your browser and try again.":
+              "We couldn't connect. Try again, or call 435-292-8933.","error");
+      }
+    }
+    function stop(){try{client&&client.stopCall();}catch(e){}client=null;reset("Call ended. Tap the orb to talk again.");}
+    btn.addEventListener("click",function(){var s=root.getAttribute("data-state");if(s==="live"||s==="talking")stop();else start();});
+    set("idle","Tap the orb to start a live voice demo.");
+  });
+})();
+</script>
+<script>(function(){
+  if(!window.HTMLCanvasElement)return;
+  var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+  function strandLayer(size,seed,count,hueA,hueB){
+    var c=document.createElement("canvas");c.width=c.height=size;var g=c.getContext("2d"),R=size/2,r=rnd(seed);
+    g.globalCompositeOperation="lighter";g.lineCap="round";g.lineJoin="round";
+    for(var n=0;n<count;n++){
+      var rad=R*(0.08+0.9*Math.pow(r(),0.6)),ang=r()*6.2832,dir=r()<0.8?1:-1,drift=(r()-0.5)*0.5,ph=r()*6.28,fr=3+r()*5,len=16+(r()*30|0),step=R*(0.022+r()*0.016);
+      var x=R+Math.cos(ang)*rad,y=R+Math.sin(ang)*rad,edge=rad/R,hi=r()<0.18;
+      var hue=hueA+(hueB-hueA)*r(),light=hi?80:(edge<0.3?72:52+r()*20),a=hi?0.55:(0.12+r()*0.3);
+      g.strokeStyle="hsla("+hue+",100%,"+light+"%,"+a+")";g.lineWidth=Math.max(0.5,size/460)*(hi?0.7:0.6+r()*1.2);
+      g.beginPath();g.moveTo(x,y);
+      for(var k=0;k<len;k++){
+        var dx=x-R,dy=y-R,d=Math.sqrt(dx*dx+dy*dy)||1,t=Math.atan2(dy,dx)+dir*(1.5708+drift)+Math.sin(k/fr+ph)*0.75;
+        x+=Math.cos(t)*step;y+=Math.sin(t)*step;dx=x-R;dy=y-R;d=Math.sqrt(dx*dx+dy*dy);
+        if(d>R*0.975){x=R+dx/d*R*0.975;y=R+dy/d*R*0.975;}
+        g.lineTo(x,y);
+      }
+      g.stroke();
+    }
+    return c;
+  }
+  document.querySelectorAll("[data-rise-orb]").forEach(function(root){
+    var orb=root.querySelector(".orb");if(!orb||orb.querySelector(".orbv2-c"))return;
+    var cv=document.createElement("canvas");cv.className="orbv2-c";cv.setAttribute("aria-hidden","true");
+    var ctx=cv.getContext("2d");if(!ctx)return;
+    orb.appendChild(cv);orb.classList.add("orbv2");
+    var W=0,S=0,L=[],t=0,last=0,raf=0,vis=true,shown=!document.hidden,energy=0,lvlS=0,seed=7;
+    function build(){
+      var dpr=Math.min(2,window.devicePixelRatio||1),css=cv.getBoundingClientRect().width||orb.offsetWidth*1.6;
+      var w=Math.max(64,Math.round(css*dpr));if(w===W)return;W=w;cv.width=cv.height=W;S=Math.round(W/1.6);
+      L=[strandLayer(S,seed,Math.round(S*0.7),205,228),strandLayer(S,seed+11,Math.round(S*0.55),218,245),strandLayer(S,seed+29,Math.round(S*0.25),268,305)];
+    }
+    function draw(){
+      var C=W/2,R=S/2,st=root.getAttribute("data-state"),talk=st==="talking",live=talk||st==="live";
+      var lv=parseFloat(orb.style.getPropertyValue("--lvl"))||0;lvlS+=(lv-lvlS)*0.25;
+      energy+=((talk?1:live?0.4:st==="connecting"?0.3:0)-energy)*0.05;
+      var pulse=0.5+0.5*Math.sin(t*(1.6+energy*2.4)),e=energy+lvlS*0.8;
+      ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,W);ctx.globalCompositeOperation="lighter";
+      var gl=ctx.createRadialGradient(C,C,R*0.85,C,C,W/2);gl.addColorStop(0,"rgba(50,90,255,"+(0.32+0.18*e)+")");gl.addColorStop(0.45,"rgba(40,70,230,"+(0.10+0.08*e)+")");gl.addColorStop(1,"rgba(30,50,200,0)");
+      ctx.fillStyle=gl;ctx.fillRect(0,0,W,W);
+      ctx.save();ctx.translate(C,C);ctx.rotate(0.785+t*0.02);
+      for(var i=0;i<4;i++){ctx.rotate(1.5708);var rg=ctx.createLinearGradient(R*0.6,0,W/2,0);rg.addColorStop(0,"rgba(140,170,255,0)");rg.addColorStop(0.25,"rgba(140,170,255,"+(0.14+0.1*e)+")");rg.addColorStop(1,"rgba(80,110,255,0)");ctx.fillStyle=rg;ctx.beginPath();ctx.moveTo(0,-R*0.05);ctx.lineTo(W/2,-R*0.012);ctx.lineTo(W/2,R*0.012);ctx.lineTo(0,R*0.05);ctx.fill();}
+      ctx.restore();
+      ctx.save();ctx.beginPath();ctx.arc(C,C,R,0,6.2832);ctx.clip();
+      var bg=ctx.createRadialGradient(C,C,0,C,C,R);bg.addColorStop(0,"rgba(50,60,210,.45)");bg.addColorStop(0.65,"rgba(12,30,150,.25)");bg.addColorStop(1,"rgba(40,90,255,.5)");
+      ctx.fillStyle=bg;ctx.fillRect(C-R,C-R,S,S);
+      var sp=1+e*2.2,rot=[t*0.10*sp,-t*0.07*sp,t*0.16*sp];
+      for(var j=0;j<3;j++){ctx.save();ctx.translate(C,C);ctx.rotate(rot[j]);var sc=1+0.015*Math.sin(t*0.7+j*2);ctx.scale(sc,sc);ctx.globalAlpha=j===2?0.55+0.35*e:0.85;ctx.drawImage(L[j],-R,-R,S,S);ctx.restore();}
+      ctx.globalAlpha=1;
+      var cr=R*(0.62+0.05*pulse+0.16*e),cg=ctx.createRadialGradient(C,C,0,C,C,cr);
+      cg.addColorStop(0,"rgba(255,255,255,1)");cg.addColorStop(0.2,"rgba(255,250,255,"+(0.95+0.05*e)+")");cg.addColorStop(0.4,"rgba(250,185,255,"+(0.62+0.25*e)+")");cg.addColorStop(0.6,"rgba(200,100,255,"+(0.3+0.2*e)+")");cg.addColorStop(0.8,"rgba(120,70,255,"+(0.08+0.1*e)+")");cg.addColorStop(1,"rgba(90,60,255,0)");
+      ctx.fillStyle=cg;ctx.beginPath();ctx.arc(C,C,cr,0,6.2832);ctx.fill();
+      ctx.globalCompositeOperation="source-over";
+      var vg=ctx.createRadialGradient(C,C,R*0.55,C,C,R);vg.addColorStop(0,"rgba(4,8,40,0)");vg.addColorStop(0.86,"rgba(4,8,40,.18)");vg.addColorStop(1,"rgba(4,8,40,.05)");ctx.fillStyle=vg;ctx.fillRect(C-R,C-R,S,S);
+      ctx.restore();
+      ctx.globalCompositeOperation="lighter";
+      var rim=ctx.createRadialGradient(C,C,R*0.9,C,C,R*1.04);rim.addColorStop(0,"rgba(60,110,255,0)");rim.addColorStop(0.75,"rgba(110,160,255,"+(0.45+0.2*e)+")");rim.addColorStop(1,"rgba(60,110,255,0)");
+      ctx.fillStyle=rim;ctx.beginPath();ctx.arc(C,C,R*1.04,0,6.2832);ctx.fill();
+      ctx.globalCompositeOperation="source-over";
+    }
+    function frame(ts){raf=0;var dt=last?Math.min(0.05,(ts-last)/1000):0.016;last=ts;t+=dt;draw();loop();}
+    function loop(){if(!RM&&vis&&shown&&!raf)raf=requestAnimationFrame(frame);}
+    function halt(){if(raf){cancelAnimationFrame(raf);raf=0;}last=0;}
+    function render(){build();if(RM){t=2;draw();}else{draw();loop();}}
+    if("IntersectionObserver" in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;vis?loop():halt();}).observe(orb);}
+    document.addEventListener("visibilitychange",function(){shown=!document.hidden;shown?loop():halt();});
+    if("ResizeObserver" in window){new ResizeObserver(function(){var w=W;build();if(W!==w)draw();}).observe(orb);}else{window.addEventListener("resize",function(){build();draw();});}
+    if(RM&&"MutationObserver" in window){new MutationObserver(function(){draw();}).observe(root,{attributes:true,attributeFilter:["data-state"]});}
+    render();
+  });
+})();</script>

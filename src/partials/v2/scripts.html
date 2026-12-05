@@ -1,0 +1,22 @@
+<script>
+{
+const $=id=>document.getElementById(id);
+/* Week grid */
+const wk=$('week');
+if(wk){const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];let h='<div class="wr wh"><span></span>'+Array.from({length:24},(_,i)=>'<span>'+(i===0?'12a':i===6?'6a':i===12?'12p':i===18?'6p':'')+'</span>').join('')+'</div>';
+names.forEach((n,d)=>{h+='<div class="wr"><span>'+n+'</span>'+Array.from({length:24},(_,i)=>'<i'+(d<5&&i>=8&&i<17&&i!==12?' class="on"':'')+'></i>').join('')+'</div>';});wk.innerHTML=h;}
+/* Mobile menu */
+const mm=$('mmenu'),tg=document.querySelector('.bar .mtog');
+const setM=o=>{mm.classList.toggle('open',o);tg.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)mm.querySelector('a').focus();else tg.focus();};
+tg.addEventListener('click',()=>setM(true));mm.querySelector('[data-close]').addEventListener('click',()=>setM(false));
+mm.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setM(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mm.classList.contains('open'))setM(false);});
+
+/* Carry ad click IDs (gclid, gbraid, wbraid, utm, fbclid) into the GHL form, the booking link and links to other pages. */
+try{const q=new URLSearchParams(location.search),keep=new URLSearchParams();q.forEach((v,k)=>{if(/^utm_|^(fbclid|gclid|gbraid|wbraid|am_id)$/i.test(k))keep.set(k,v);});
+if([...keep].length){const add=h=>{const u=new URL(h,location.origin);keep.forEach((v,k)=>{if(!u.searchParams.has(k))u.searchParams.set(k,v);});return u.origin===location.origin?u.pathname+u.search+u.hash:u.toString();};
+const f=$('inline-aneteSXBOsIm6iFyjYeO');if(f)f.src=add(f.getAttribute('src'));
+document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(!h||h[0]==='#'||/^(tel|mailto):/.test(h))return;if(h[0]==='/'||h.indexOf('link.risesolutions.ai')>-1)a.setAttribute('href',add(h));});}}catch(e){}
+}
+</script>
+<script src="https://link.risesolutions.ai/js/form_embed.js" defer></script>
