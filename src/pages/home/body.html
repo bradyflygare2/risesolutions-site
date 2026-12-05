@@ -33,7 +33,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible,in
 #call .cta>div:first-child{text-align:center}#call .cta .ctas{justify-content:center}
 #senior-living .wrap>.ey,#senior-living .wrap>h2,#results .wrap>.ey,#results .wrap>h2,.shop h3,.shop>div:first-child{text-align:center;margin-left:auto!important;margin-right:auto!important}
 .hgrid>div:first-child .lead,#call .cta .lead,#call .cta .ph{text-wrap:balance}
-.slbtn{text-align:center}.howbtn{text-align:center}.cred{align-items:center!important;text-align:center}
+.slbtn{text-align:center}.howbtn{justify-content:center}.cred{align-items:center!important;text-align:center}
 }
 /* Phones: shrink type before wrapping so short items stay on one line (site rule). Never below 14px. */
 @media(max-width:600px){
@@ -54,7 +54,7 @@ body{font-size:16px!important}
 html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}iframe{max-width:100%!important}
 @media(max-width:600px){.fl{justify-content:center;text-align:center}.fl>span:first-child{flex-basis:100%}.fl .so{flex-basis:100%;justify-content:center;margin:6px 0 0!important}}
 @media(max-width:600px){.qs{gap:14px}.qs figure{padding:22px 20px;gap:14px}.qs blockquote{font-size:16.5px!important;line-height:1.5}.qs figcaption{font-size:13.5px}}.perks{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;padding:4px 0!important;text-align:center}.perks span{display:flex;flex-direction:column;gap:4px;padding:20px 14px;font-size:15px}.perks span+span{border-left:1px solid rgba(255,255,255,.14)}.perks b{font-size:17px;line-height:1.25;white-space:nowrap}.perks i{font-style:normal;opacity:.75}
-@media(max-width:760px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}.perks span{padding:18px 10px;font-size:14.5px}.perks span+span{border-left:0}.perks span:nth-child(odd){border-right:1px solid rgba(255,255,255,.14)}.perks span:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.14)}.perks b{font-size:16px}}</style>
+@media(max-width:760px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}.perks span{padding:18px 10px;font-size:14.5px}.perks span+span{border-left:0}.perks span:nth-child(odd){border-right:1px solid rgba(255,255,255,.14)}.perks span:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.14)}.perks b{font-size:15px;white-space:normal}.perks span{padding:16px 8px}}</style>
 
 <style>
 .top{position:sticky;top:0;z-index:50;padding:12px max(3vw,12px)}
@@ -466,7 +466,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
       <li><h3>We call after hours</h3><p>We place a real call after your front desk closes.</p></li>
       <li><h3>You get the result by text</h3><p>Answered or not, how long it rang and where the call ended up.</p></li>
     </ol>
-    <p class="howbtn"><a class="btn o" href="#call">Free customer experience report</a></p>
+    <div class="ctas howbtn"><a class="btn o" href="#call">Free customer experience report</a></div>
     <div class="perks glass"><span><b>Testing included</b><i>before you go live</i></span><span><b>Fully managed</b><i>installed and run for you</i></span><span><b>No new phones</b><i>or numbers</i></span><span><b>30-day money back</b><i>quality guarantee</i></span></div>
   </div>
 </section>
