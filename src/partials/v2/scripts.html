@@ -20,3 +20,13 @@ document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');
 }
 </script>
 <script src="https://link.risesolutions.ai/js/form_embed.js" defer></script>
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-label="Book a 30-minute visit" hidden><div class="bkp"><div class="bkh"><b>Book a 30-minute visit</b><button type="button" data-bkclose aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><iframe title="Discovery and consultation calendar" id="bkf"></iframe></div></div>
+<script>
+/* "Book a 30-minute visit" opens the GHL Discovery & Consultation calendar on the page, with ad click IDs carried over. */
+(function(){var CAL='https://link.risesolutions.ai/widget/booking/EQCRatDIy6TH0Ny5EVZZ',bk=document.getElementById('bk'),f=document.getElementById('bkf'),last=null;
+function open(a){var q='';try{q=new URL(a.href).search;}catch(e){}if(f.getAttribute('data-q')!==q||!f.src){f.src=CAL+q;f.setAttribute('data-q',q);}last=a;bk.hidden=false;document.body.style.overflow='hidden';bk.querySelector('[data-bkclose]').focus();try{window.gtag&&gtag('event','book_click');window.fbq&&fbq('trackCustom','BookClick');}catch(e){}}
+function close(){bk.hidden=true;document.body.style.overflow='';if(last)last.focus();}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-book]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();var m=document.getElementById('mmenu');if(m&&m.classList.contains('open')){m.classList.remove('open');}open(a);});
+bk.addEventListener('click',function(e){if(e.target===bk||e.target.closest('[data-bkclose]'))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!bk.hidden)close();});})();
+</script>
