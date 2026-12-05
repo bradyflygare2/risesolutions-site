@@ -1,0 +1,16 @@
+/* The live demo orb (Rise's own component; the only motion on the page, by the client's rule) */
+.rz .orb-card { display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); }
+.rz .orb-btn { all: unset; position: relative; display: block; width: 180px; height: 180px; border-radius: 50%; cursor: pointer; }
+.rz .orb-btn:focus-visible { outline: 3px solid var(--color-accent-soft); outline-offset: 10px; }
+.rz .orb { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--orb-mid) 0%, var(--orb-deep) 55%, var(--orb-edge) 100%); box-shadow: 0 0 28px var(--orb-glow), 0 0 70px var(--orb-glow-2); transform: scale(calc(1 + var(--lvl, 0) * 0.06)); transition: transform var(--dur-micro) linear; }
+.rz .orb.orbv2 .orbv2-c { position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; pointer-events: none; display: block; animation: orbSpin 10s linear infinite; }
+.rz .orb-ico { position: absolute; inset: 0; display: grid; place-items: center; color: var(--orb-ink); }
+.rz .orb-ico svg { width: 40px; height: 40px; filter: drop-shadow(0 0 6px var(--orb-deep)); }
+.rz .orb-ico .i-stop, .rz [data-state=live] .orb-ico .i-mic, .rz [data-state=talking] .orb-ico .i-mic { display: none; }
+.rz [data-state=live] .orb-ico .i-stop, .rz [data-state=talking] .orb-ico .i-stop { display: block; }
+.rz [data-state=connecting] .orb { opacity: 0.85; }
+.rz .orb-status { text-align: center; font-size: var(--text-sm); min-height: 3em; max-width: 30ch; }
+.rz .orb-line { display: block; }
+.rz .orb-status a { color: inherit; }
+@keyframes orbSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rz .orb.orbv2 .orbv2-c { animation: none; } }

@@ -148,7 +148,7 @@ if (fs.existsSync(path.join(ROOT, 'public'))) fs.cpSync(path.join(ROOT, 'public'
 const today = new Date().toISOString().slice(0, 10);
 const urls = [...Object.values(ROUTES).filter((u) => u !== '/clientsupport').map((u) => [u, today]), ...posts.map((p) => [`/post/${p.slug}`, p.date])];
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /cx/\nDisallow: /embed/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /cx/\nDisallow: /embed/\nDisallow: /alt/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 // Cloudflare redirects: old GHL blog addresses.
 fs.copyFileSync(path.join(ROOT, 'src/_redirects'), path.join(OUT, '_redirects'));
 console.log('built', Object.keys(ROUTES).length, 'pages and', posts.length, 'posts');
