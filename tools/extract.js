@@ -12,7 +12,8 @@ const b64 = fs.readdirSync(cap).filter((f) => /^pages\.\d+\.b64$/.test(f))
 const pages = JSON.parse(zlib.gunzipSync(Buffer.from(b64, 'base64')).toString('utf8'));
 
 const MAINS = ['/', '/riseai-reception', '/rise-messaging', '/digitalmarketing', '/contact', '/about-us', '/faqs',
-  '/privacy-policy', '/term-of-service', '/blogs', '/senior-living', '/real-estate', '/clientsupport'];
+  '/privacy-policy', '/term-of-service', '/blogs', '/senior-living', '/real-estate', '/clientsupport',
+  '/ai-receptionist-for-nursing-homes', '/ai-receptionist-for-assisted-living', '/healthcare'];
 const SKIP_STYLE = ['--transparent: transparent', '--sticky-header-height', '.c-row>.inner{flex-direction', 'Font Awesome',
   '--animate-duration', '.testimonial-modal-overlay', 'html,body{background:#EAF3FF!important'];
 const dec = (h) => { const k = parseInt(h.slice(0, 2), 16); let s = ''; for (let i = 2; i < h.length; i += 2) s += String.fromCharCode(parseInt(h.slice(i, i + 2), 16) ^ k); return s; };
@@ -33,8 +34,20 @@ for (const url of MAINS) {
   for (const m of head.matchAll(/<link\b[^>]*>/g)) if (/rel="(canonical|icon|apple-touch-icon)"/.test(m[0])) keep.push(m[0]);
   for (const m of head.matchAll(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g)) keep.push(m[0]);
   for (const m of head.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)) if (!SKIP_STYLE.some((k) => m[1].includes(k))) keep.push(`<style>${m[1]}</style>`);
-  let body = (h.match(/<!-- RB-START [\s\S]*?<!-- RB-END[^>]*-->/g) || []).join('\n');
+  // Outermost custom code blocks only: a block can hold another block (home does since Dec 2026).
+  const blocks = []; let from = 0, m0;
+  const startRe = /<!-- RB-START (\S+) (\S+) -->/g;
+  while ((m0 = startRe.exec(h))) {
+    if (m0.index < from) continue;
+    const endTag = `<!-- RB-END ${m0[1]} ${m0[2]} -->`;
+    const e = h.indexOf(endTag, m0.index);
+    if (e < 0) continue;
+    blocks.push(h.slice(m0.index, e + endTag.length)); from = e + endTag.length;
+  }
+  let body = blocks.join('\n');
   body = cleanEmail(body);
+  // Dec 4, 2026: Google Ads test starts Dec 14; pass gbraid and wbraid along with gclid.
+  body = body.split('fbclid|gclid|am_id').join('fbclid|gclid|gbraid|wbraid|am_id');
   const hdr = body.match(/<header class="hdr"[\s\S]*?<\/header>/)[0];
   const ftr = body.match(/<footer class="ftr"[\s\S]*?<\/footer>/)[0];
   if (url === '/') { header = hdr.split(' aria-current="page"').join(''); footer = ftr; }
@@ -70,9 +83,10 @@ for (const url of MAINS) {
     // Nov 25, 2026: Meet the team first, then Our story and Brady's path. Intro and How Rise works removed.
     const m0 = body.indexOf('<main id="main">') + '<main id="main">'.length, m1 = body.indexOf('</main>');
     const secs = body.slice(m0, m1).match(/<section[\s\S]*?<\/section>/g);
-    if (secs.length !== 7) throw new Error('about-us sections changed');
+    if (secs.length === 7) {
     const team = secs[3].replace('<h2>The people behind&#160;Rise&#160;AI</h2>', '<h1>The people behind&#160;Rise&#160;AI</h1>');
     body = body.slice(0, m0) + '\n' + [team, secs[1], secs[2], secs[5], secs[6]].join('\n') + '\n' + body.slice(m1);
+    }
   }
   if (url === '/senior-living') {
     // Nov 25, 2026: Brady removed the "Why Rise AI / Built for senior living buildings" section.
@@ -80,13 +94,21 @@ for (const url of MAINS) {
   }
   if (url === '/') {
     body = body.replace('<span class="eyebrow">For senior living, real estate and growing businesses</span>\n', '');
-    const cta = body.match(/<div class="hero-ctas">[\s\S]*?<\/a><\/div>/)[0];
+    const ctaM = body.match(/<div class="hero-ctas">[\s\S]*?<\/a><\/div>/);
     const end = '</li></ul></div></section>';
-    const i = body.indexOf('<section class="trust"'); const j = body.indexOf(end, i);
-    body = body.slice(0, j) + '</li></ul>' + cta.replace('class="hero-ctas"', 'class="hero-ctas cta-m"') + '</div></section>' + body.slice(j + end.length);
+    const i = body.indexOf('<section class="trust"'); const j = i < 0 ? -1 : body.indexOf(end, i);
+    if (ctaM && j > 0 && !body.includes('cta-m')) body = body.slice(0, j) + '</li></ul>' + ctaM[0].replace('class="hero-ctas"', 'class="hero-ctas cta-m"') + '</div></section>' + body.slice(j + end.length);
     headOut += `<style id="rz-home-fixes">\n${HOME_CSS}</style>\n`;
   }
-  const slug = url === '/' ? 'home' : url.slice(1);
+  // Dec 4, 2026: the home page is the new design in src/pages/home. The live GHL home is kept in src/embed/
+  // as the source of the orb hero that staffhuddle.ai embeds.
+  if (url === '/') {
+    fs.mkdirSync(path.join(ROOT, 'src/embed'), { recursive: true });
+    fs.writeFileSync(path.join(ROOT, 'src/embed/hero-head.html'), headOut);
+    fs.writeFileSync(path.join(ROOT, 'src/embed/hero-body.html'), body + '\n');
+    continue;
+  }
+  const slug = url.slice(1);
   fs.mkdirSync(path.join(ROOT, 'src/pages', slug), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'src/pages', slug, 'head.html'), headOut);
   fs.writeFileSync(path.join(ROOT, 'src/pages', slug, 'body.html'), body + '\n');

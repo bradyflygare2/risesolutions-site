@@ -11,6 +11,8 @@ const ROUTES = {
   digitalmarketing: '/digitalmarketing', contact: '/contact', 'about-us': '/about-us', faqs: '/faqs',
   'privacy-policy': '/privacy-policy', 'term-of-service': '/term-of-service', blogs: '/blogs',
   'senior-living': '/senior-living', 'real-estate': '/real-estate', clientsupport: '/clientsupport',
+  'ai-receptionist-for-nursing-homes': '/ai-receptionist-for-nursing-homes',
+  'ai-receptionist-for-assisted-living': '/ai-receptionist-for-assisted-living', healthcare: '/healthcare',
 };
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const rel = (u) => u.replace(SITE, '');
@@ -83,7 +85,8 @@ fs.writeFileSync(path.join(OUT, '404.html'), page(`<title>Page not found | Rise 
 
 // Embeddable home hero with the working orb (shown on staffhuddle.ai). No menu, footer or tracking.
 {
-  const home = read('src/pages/home/body.html');
+  // The orb hero comes from the previous home page design, kept in src/embed/ so staffhuddle.ai keeps working.
+  const home = read('src/embed/hero-body.html');
   const open = home.match(/<div class="rz"[^>]*>/)[0];
   const hs = home.indexOf('<section class="hero">');
   const he = home.indexOf('</section>', hs) + '</section>'.length;
@@ -94,7 +97,7 @@ fs.writeFileSync(path.join(OUT, '404.html'), page(`<title>Page not found | Rise 
   const extras = ((home.slice(0, hs).match(/<style\b[\s\S]*?<\/style>/g) || []).concat(home.slice(he).match(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>/g) || []))
     .filter((b) => b.startsWith('<style') || !SKIP.some((k) => b.includes(k)));
   const fit = '<script>(function(){function s(){try{var h=document.querySelector(".rz .hero");parent.postMessage({riseHeroHeight:Math.ceil(h.getBoundingClientRect().bottom)},"*")}catch(e){}}addEventListener("load",function(){s();setTimeout(s,800);setTimeout(s,2500)});addEventListener("resize",s)})();</script>';
-  const head = read('src/pages/home/head.html').split('\n').filter((l) => !/^<(title|meta|link rel="canonical")/.test(l)).join('\n');
+  const head = read('src/embed/hero-head.html').split('\n').filter((l) => !/^<(title|meta|link rel="canonical")/.test(l)).join('\n');
   const html = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n<title>Rise AI Virtual Reception demo</title>\n${head}${(TRACK.match(/<style\b[\s\S]*?<\/style>/g) || []).join('\n')}\n<style>html,body{margin:0;background:transparent}.rz{padding-top:0!important}.rz .hero{padding-top:56px!important;padding-bottom:56px!important}@media (max-width:900px){.rz .hero{padding-top:28px!important;padding-bottom:28px!important}}</style>\n</head>\n<body>\n${open}\n${hero}\n</div>\n${extras.join('\n')}\n${fit}\n</body>\n</html>\n`;
   fs.mkdirSync(path.join(OUT, 'embed/hero'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'embed/hero/index.html'), html);

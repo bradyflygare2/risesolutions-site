@@ -10,8 +10,8 @@ const b64 = fs.readdirSync(cap).filter((f) => /^pages\.\d+\.b64$/.test(f))
   .map((f) => fs.readFileSync(path.join(cap, f), 'utf8').replace(/\s+/g, '')).join('');
 const pages = JSON.parse(zlib.gunzipSync(Buffer.from(b64, 'base64')).toString('utf8'));
 
-const POSTS = ['ai-for-staffing-and-hiring', 'follow-up-on-marketing-leads', 'schedule-senior-living-tour-call',
-  'modern-business-communication-solutions-ai'];
+// Every captured /post/ page that is a real blog post (some /post/ addresses only redirect to a service page).
+const POSTS = Object.keys(pages).filter((u) => u.startsWith('/post/') && pages[u].includes('id="blogPostContent"')).map((u) => u.slice(6));
 const attr = (html, re) => { const m = html.match(re); return m ? m[1] : ''; };
 const unent = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
