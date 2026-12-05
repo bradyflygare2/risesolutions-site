@@ -25,6 +25,16 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible,in
 .photo{background-image:linear-gradient(90deg,rgba(8,18,40,.95) 0%,rgba(8,18,40,.8) 45%,rgba(8,18,40,.5) 100%),url(/media/media-5beb515f-31d7-4a83-8270-14aadef20de4.webp);background-size:cover;background-position:center;color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){.shop{padding:24px!important}h2{font-size:30px!important}.lead,p{max-width:none!important}}
+/* Phones: center only short, standalone pieces (site rule 17). Body copy, cards, lists, FAQ answers and footer stay left. */
+@media(max-width:600px){
+.hgrid>div:first-child{text-align:center}.hgrid>div:first-child .ctas{justify-content:center;align-items:center}
+.stats div,.trio div,.shopg div,.res div{text-align:center;padding-left:0!important;padding-right:0!important}
+#faq .faq>div:first-child{text-align:center}
+#call .cta>div:first-child{text-align:center}#call .cta .ctas{justify-content:center}
+#senior-living .wrap>.ey,#senior-living .wrap>h2,#results .wrap>.ey,#results .wrap>h2,.shop h3,.shop>div:first-child{text-align:center;margin-left:auto!important;margin-right:auto!important}
+.hgrid>div:first-child .lead,#call .cta .lead,#call .cta .ph{text-wrap:balance}
+.slbtn{text-align:center}.cred{align-items:center!important;text-align:center}
+}
 /* Phones: shrink type before wrapping so short items stay on one line (site rule). Never below 14px. */
 @media(max-width:600px){
 body{font-size:16px!important}
@@ -350,7 +360,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
       <div><h3>We called 375 times, <span class="nw">after hours.</span></h3></div>
       <div class="shopg"><div><b>43.5%</b><span>never reached a person</span></div><div><b>38.1%</b><span>said call back Monday</span></div><div><b>84.0%</b><span>took no name or number</span></div></div>
     </div>
-    <p style="margin-top:28px"><a class="btn o" href="/senior-living">See Rise for senior living</a></p>
+    <p class="slbtn" style="margin-top:28px"><a class="btn o" href="/senior-living">See Rise for senior living</a></p>
   </div>
 </section>
 
